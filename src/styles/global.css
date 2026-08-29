@@ -328,6 +328,26 @@ h1 {
   letter-spacing: -0.015em;
 }
 
+.toolkit-subgroups {
+  display: grid;
+  gap: 22px;
+}
+
+.toolkit-subgroup {
+  display: grid;
+  gap: 12px;
+}
+
+.toolkit-subgroup h4 {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 .tool-badges {
   display: flex;
   flex-wrap: wrap;
@@ -370,6 +390,10 @@ h1 {
 }
 
 .tool-icon path { fill: currentColor; }
+
+/* Vendored AWS/Google marks are outline art, so they read lighter than the
+   solid simple-icons glyphs; a slightly larger box evens the two out. */
+.tool-icon-line { width: 18px; height: 18px; }
 .tool-badge:hover .tool-icon { color: var(--accent); }
 
 .education-item,

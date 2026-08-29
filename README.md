@@ -4,7 +4,7 @@ Minimal personal/professional site built with [Astro](https://astro.build/).
 
 ## Run locally
 
-You only need Node.js 22.12+.
+Check .nvmrc for node version.
 
 ```bash
 npm install

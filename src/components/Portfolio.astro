@@ -1,27 +1,57 @@
 ---
 import {
   siAndroid,
-  siApacheairflow,
   siApple,
+  siBootstrap,
+  siBraintree,
+  siClaude,
+  siCpanel,
   siCplusplus,
   siCss,
+  siDigitalocean,
+  siDjango,
   siDocker,
   siDotnet,
+  siGit,
   siGithubactions,
+  siGodaddy,
+  siGoogle,
+  siGoogleanalytics,
+  siGooglegemini,
+  siGooglemaps,
   siHtml5,
+  siHtmx,
   siJavascript,
+  siLaravel,
   siLatex,
+  siLinux,
+  siMercadopago,
+  siMetabase,
+  siMinio,
   siMysql,
+  siNextdotjs,
+  siNumpy,
   siPandas,
   siPhp,
   siPostgresql,
   siPython,
+  siReact,
+  siRedhatopenshift,
   siRedis,
+  siReplicate,
   siRuby,
+  siRubyonrails,
   siSelenium,
+  siSentry,
+  siTailwindcss,
+  siTerraform,
+  siThreedotjs,
   siUnity,
+  siUv,
+  siVite,
   siWebgl
 } from 'simple-icons/icons';
+import { vendorIcons as v } from '../vendor-icons';
 import '../styles/global.css';
 
 type Locale = 'en' | 'es';
@@ -42,7 +72,14 @@ const copy = {
     publicProjectsLabel: 'Projects', publicProjectsTitle: 'Public projects.', publicProjectsLede: 'A few interactive projects published on GitHub Pages, with source code available on GitHub.', sourceLabel: 'GitHub', liveLabel: 'Live',
     experienceLabel: 'Experience', experienceTitle: 'Work across software, data and IT.', moreDetails: 'More details',
     toolkitLabel: 'Toolkit', toolkitTitle: 'Tools I work with.', toolkitLede: 'I try to use simple, reliable tools that make sense for the job.',
-    skillTitles: ['Languages', 'Databases', 'Infrastructure', '3D & spatial computing', 'Data & automation'],
+    skillTitles: {
+      os: 'Operating systems', languages: 'Languages', frameworks: 'Web Development Frameworks',
+      databases: 'Databases',
+      development: 'Development', cloud: 'Cloud infrastructure', platforms: 'Other platforms & tools',
+      others: 'Others', ai: 'AI', payments: 'Payments', monitoring: 'Monitoring & alerts',
+      reporting: 'Reporting & analytics',
+      spatial: '3D & Augmented Reality', data: 'ETL, Automation & Web Scraping'
+    },
     educationLabel: 'Education', educationTitle: 'Education and training.',
     education: [['Electronic Engineer — Universidad Tecnológica Nacional', 'Final project: AgroType, a low-cost automated plant phenotyping system built with Raspberry Pi, Python and a remote multi-user web platform.'], ['Physics Olympiads', 'Bronze Medal — Ibero-American Physics Olympiad · First Prize — Argentine Physics Olympiad'], ['Continuous learning', 'Coursework in Computer Science, Artificial Intelligence, Data Science, networking and software engineering.']],
     contactLabel: 'Contact', contactTitle: 'Want to get in touch?', contactLede: 'You can find me on LinkedIn if you would like to talk about software, IT or potential roles.', contactLink: 'LinkedIn', builtWith: 'Made with Astro.',
@@ -78,7 +115,14 @@ const copy = {
     publicProjectsLabel: 'Proyectos', publicProjectsTitle: 'Proyectos públicos.', publicProjectsLede: 'Algunos proyectos interactivos publicados en GitHub Pages, con código fuente en GitHub.', sourceLabel: 'GitHub', liveLabel: 'Sitio',
     experienceLabel: 'Experiencia', experienceTitle: 'Trabajo en software, datos e IT.', moreDetails: 'Más detalles',
     toolkitLabel: 'Herramientas', toolkitTitle: 'Herramientas con las que trabajo.', toolkitLede: 'Trato de usar herramientas simples y confiables que tengan sentido para cada trabajo.',
-    skillTitles: ['Lenguajes', 'Bases de datos', 'Infraestructura', '3D y computación espacial', 'Datos y automatización'],
+    skillTitles: {
+      os: 'Sistemas operativos', languages: 'Lenguajes', frameworks: 'Frameworks de Desarrollo Web',
+      databases: 'Bases de datos',
+      development: 'Desarrollo', cloud: 'Infraestructura en la nube', platforms: 'Otras plataformas y herramientas',
+      others: 'Otros', ai: 'IA', payments: 'Pagos', monitoring: 'Monitoreo y alertas',
+      reporting: 'Reportes y analítica',
+      spatial: '3D y Realidad Aumentada', data: 'ETL, Automatización y Web Scraping'
+    },
     educationLabel: 'Educación', educationTitle: 'Educación y formación.',
     education: [['Ingeniero Electrónico — Universidad Tecnológica Nacional', 'Proyecto final: AgroType, un sistema automatizado y de bajo costo para fenotipado de plantas, construido con Raspberry Pi, Python y una plataforma web remota multiusuario.'], ['Olimpíadas de Física', 'Medalla de Bronce — Olimpíada Iberoamericana de Física · Primer Premio — Olimpíada Argentina de Física'], ['Aprendizaje continuo', 'Cursos de Ciencias de la Computación, Inteligencia Artificial, Ciencia de Datos, redes e ingeniería de software.']],
     contactLabel: 'Contacto', contactTitle: '¿Querés contactarme?', contactLede: 'Podés encontrarme en LinkedIn si querés conversar sobre software, IT o alguna oportunidad laboral.', contactLink: 'LinkedIn', builtWith: 'Hecho con Astro.',
@@ -122,90 +166,224 @@ const employerUrls: Record<string, string> = {
   'Escuela ORT': 'https://ort.edu.ar/'
 };
 const genericIcons = {
-  api: {
-    title: 'API',
-    path: 'M7 5a3 3 0 1 1-2.83 4H4a3 3 0 0 1 0-6h.17A3 3 0 0 1 7 5Zm13 4a3 3 0 0 1-.17-6H20a3 3 0 1 1-2.83 4H6.83a3.04 3.04 0 0 1 0-4h10.34A3 3 0 0 1 20 9ZM7 19a3 3 0 1 1-2.83-4H17.17a3 3 0 1 1 0 2H6.83A3 3 0 0 1 7 19Z'
-  },
   code: {
     title: 'Code',
     path: 'M8.7 16.3 4.4 12l4.3-4.3L7.3 6.3 1.6 12l5.7 5.7 1.4-1.4Zm6.6 0 4.3-4.3-4.3-4.3 1.4-1.4 5.7 5.7-5.7 5.7-1.4-1.4ZM14 4.4 11.8 4 10 19.6l2.2.4L14 4.4Z'
-  },
-  cloud: {
-    title: 'Cloud',
-    path: 'M19.35 10.04A7.49 7.49 0 0 0 5.32 7.5 6 6 0 0 0 6 19h12.8A5.19 5.19 0 0 0 20 8.76c-.21 0-.43.01-.65.04ZM18.8 17H6a4 4 0 0 1-.3-7.99l1.14-.08.38-1.08A5.5 5.5 0 0 1 17.5 9.7l.34 1.13 1.17-.06c.34-.02.67.01.99.1A3.19 3.19 0 0 1 18.8 17Z'
-  },
-  container: {
-    title: 'Container',
-    path: 'M12 2 3 7v10l9 5 9-5V7l-9-5ZM7.07 7 12 4.26 16.93 7 12 9.74 7.07 7ZM5 8.7l6 3.33v6.5l-6-3.33V8.7Zm8 9.83v-6.5l6-3.33v6.5l-6 3.33Z'
   },
   database: {
     title: 'Database',
     path: 'M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4Zm0 2c3.87 0 6 1.5 6 2s-2.13 2-6 2-6-1.5-6-2 2.13-2 6-2Zm0 14c-3.87 0-6-1.5-6-2v-2.2C7.47 15.54 9.62 16 12 16s4.53-.46 6-1.2V17c0 .5-2.13 2-6 2Zm0-5c-3.87 0-6-1.5-6-2V9.8C7.47 10.54 9.62 11 12 11s4.53-.46 6-1.2V12c0 .5-2.13 2-6 2Z'
   },
-  queue: {
-    title: 'Queue',
-    path: 'M4 5a2 2 0 0 1 2-2h12a2 2 0 1 1 0 4H6a2 2 0 0 1-2-2Zm0 7a2 2 0 0 1 2-2h10.17l-1.58-1.59L16 7l4 4-4 4-1.41-1.41L16.17 12H6a2 2 0 0 1-2-2Zm0 7a2 2 0 0 1 2-2h12a2 2 0 1 1 0 4H6a2 2 0 0 1-2-2Z'
+  windows: {
+    title: 'Windows',
+    path: 'M3 5.5 10.5 4.5v7H3v-6ZM11.5 4.35 21 3v8.5h-9.5v-7.15ZM3 12.5h7.5v7L3 18.5v-6ZM11.5 12.5H21V21l-9.5-1.35V12.5Z'
+  },
+  shield: {
+    title: 'Shield',
+    path: 'M12 2L21 6V12C21 17 17 20.6 12 22C7 20.6 3 17 3 12V6Z'
   }
 };
+const g = genericIcons;
 const toolkitGroups = [
   {
-    title: t.skillTitles[0],
-    tools: [
-      { label: 'Python', icon: siPython },
-      { label: 'JavaScript', icon: siJavascript },
-      { label: 'SQL', icon: genericIcons.database },
-      { label: 'HTML', icon: siHtml5 },
-      { label: 'CSS', icon: siCss },
-      { label: 'PHP', icon: siPhp },
-      { label: 'C/C++', icon: siCplusplus },
-      { label: 'Assembler', icon: genericIcons.code },
-      { label: 'C#', icon: siDotnet },
-      { label: 'LaTeX', icon: siLatex },
-      { label: 'Matlab', icon: genericIcons.code },
-      { label: 'Ruby', icon: siRuby }
+    title: t.skillTitles.os,
+    subgroups: [
+      {
+        title: null,
+        tools: [
+          { label: 'Linux', icon: siLinux },
+          { label: 'macOS', icon: siApple },
+          { label: 'Windows', icon: g.windows }
+        ]
+      }
     ]
   },
   {
-    title: t.skillTitles[1],
-    tools: [
-      { label: 'PostgreSQL', icon: siPostgresql },
-      { label: 'MySQL', icon: siMysql },
-      { label: 'MS SQL', icon: genericIcons.database },
-      { label: 'Redis', icon: siRedis }
+    title: t.skillTitles.languages,
+    subgroups: [
+      {
+        title: null,
+        tools: [
+          { label: 'Python', icon: siPython },
+          { label: 'JavaScript', icon: siJavascript },
+          { label: 'SQL', icon: g.database },
+          { label: 'Terraform', icon: siTerraform },
+          { label: 'HTML', icon: siHtml5 },
+          { label: 'CSS', icon: siCss },
+          { label: 'PHP', icon: siPhp },
+          { label: 'C/C++', icon: siCplusplus },
+          { label: 'Assembler', icon: g.code },
+          { label: 'C#', icon: siDotnet },
+          { label: 'LaTeX', icon: siLatex },
+          { label: 'Matlab', icon: g.code },
+          { label: 'Ruby', icon: siRuby }
+        ]
+      }
     ]
   },
   {
-    title: t.skillTitles[2],
-    tools: [
-      { label: 'AWS', icon: genericIcons.cloud },
-      { label: 'Docker', icon: siDocker },
-      { label: 'ECS', icon: genericIcons.container },
-      { label: 'S3', icon: genericIcons.database },
-      { label: 'SQS', icon: genericIcons.queue },
-      { label: 'CloudFront', icon: genericIcons.cloud },
-      { label: 'CI/CD', icon: siGithubactions }
+    title: t.skillTitles.frameworks,
+    subgroups: [
+      {
+        title: null,
+        tools: [
+          { label: 'Django', icon: siDjango },
+          { label: 'HTMX', icon: siHtmx },
+          { label: 'React', icon: siReact },
+          { label: 'Bootstrap', icon: siBootstrap },
+          { label: 'Tailwind CSS', icon: siTailwindcss },
+          { label: 'Flowbite', icon: null },
+          { label: 'Next.js', icon: siNextdotjs },
+          { label: 'Laravel', icon: siLaravel },
+          { label: 'Rails', icon: siRubyonrails }
+        ]
+      }
     ]
   },
   {
-    title: t.skillTitles[3],
-    tools: [
-      { label: 'Unity', icon: siUnity },
-      { label: 'C#', icon: siDotnet },
-      { label: 'WebGL', icon: siWebgl },
-      { label: 'ARKit', icon: siApple },
-      { label: 'ARCore', icon: siAndroid },
-      { label: 'AR Foundation', icon: siUnity }
+    title: t.skillTitles.databases,
+    subgroups: [
+      {
+        title: null,
+        tools: [
+          { label: 'PostgreSQL', icon: siPostgresql },
+          { label: 'MySQL', icon: siMysql },
+          { label: 'MS SQL', icon: g.database },
+          { label: 'Redis', icon: siRedis }
+        ]
+      }
     ]
   },
   {
-    title: t.skillTitles[4],
-    tools: [
-      { label: 'Python', icon: siPython },
-      { label: 'SQL', icon: genericIcons.database },
-      { label: 'ETL', icon: siApacheairflow },
-      { label: locale === 'en' ? 'Data processing' : 'Procesamiento de datos', icon: siPandas },
-      { label: 'Scraping', icon: siSelenium },
-      { label: locale === 'en' ? 'Workflow automation' : 'Automatización de flujos', icon: siGithubactions }
+    title: t.skillTitles.development,
+    subgroups: [
+      {
+        title: null,
+        tools: [
+          { label: 'Git', icon: siGit },
+          { label: 'Docker', icon: siDocker },
+          { label: 'GitHub Actions', icon: siGithubactions },
+          { label: 'Vite', icon: siVite },
+          { label: 'uv', icon: siUv },
+          { label: 'ElasticMQ', icon: null },
+          { label: 'MinIO', icon: siMinio },
+          { label: 'AWS SDK', icon: v.aws },
+          { label: 'Google SDK', icon: siGoogle }
+        ]
+      }
+    ]
+  },
+  {
+    title: t.skillTitles.cloud,
+    subgroups: [
+      {
+        title: 'Amazon Web Services',
+        tools: [
+          { label: 'ECS', icon: v.awsEcs },
+          { label: 'S3', icon: v.awsS3 },
+          { label: 'Aurora & RDS', icon: v.awsRds },
+          { label: 'CloudFront', icon: v.awsCloudfront },
+          { label: 'ECR', icon: v.awsEcr },
+          { label: 'EC2', icon: v.awsEc2 },
+          { label: 'CloudWatch', icon: v.awsCloudwatch },
+          { label: 'SES', icon: v.awsSes },
+          { label: 'SQS', icon: v.awsSqs },
+          { label: 'IAM', icon: v.awsIam },
+          { label: 'EventBridge Scheduler', icon: v.awsScheduler },
+          { label: 'SSM', icon: v.awsSsm },
+          { label: 'KMS', icon: v.awsKms }
+        ]
+      },
+      {
+        title: 'Google Cloud Platform',
+        tools: [
+          { label: 'Compute Engine', icon: v.computeEngine },
+          { label: 'Cloud SQL', icon: v.cloudSql },
+          { label: 'Google Maps', icon: siGooglemaps },
+          { label: 'Google OAuth', icon: g.shield },
+          { label: 'Google Analytics', icon: siGoogleanalytics },
+          { label: 'Gemini API', icon: siGooglegemini }
+        ]
+      },
+      {
+        title: t.skillTitles.others,
+        tools: [
+          { label: 'Heroku', icon: v.heroku },
+          { label: 'DigitalOcean', icon: siDigitalocean },
+          { label: 'OpenShift', icon: siRedhatopenshift },
+          { label: 'GoDaddy', icon: siGodaddy },
+          { label: 'cPanel', icon: siCpanel }
+        ]
+      }
+    ]
+  },
+  {
+    title: t.skillTitles.spatial,
+    subgroups: [
+      {
+        title: null,
+        tools: [
+          { label: 'three.js', icon: siThreedotjs },
+          { label: 'model-viewer', icon: g.code },
+          { label: 'Unity', icon: siUnity },
+          { label: 'C#', icon: siDotnet },
+          { label: 'WebGL', icon: siWebgl },
+          { label: 'ARKit', icon: siApple },
+          { label: 'ARCore', icon: siAndroid },
+          { label: 'AR Foundation', icon: siUnity }
+        ]
+      }
+    ]
+  },
+  {
+    title: t.skillTitles.data,
+    subgroups: [
+      {
+        title: null,
+        tools: [
+          { label: 'pandas', icon: siPandas },
+          { label: 'NumPy', icon: siNumpy },
+          { label: 'requests', icon: null },
+          { label: 'Beautiful Soup', icon: null },
+          { label: 'Playwright', icon: v.playwright },
+          { label: 'Selenium', icon: siSelenium }
+        ]
+      }
+    ]
+  },
+  {
+    title: t.skillTitles.platforms,
+    subgroups: [
+      {
+        title: t.skillTitles.ai,
+        tools: [
+          { label: 'OpenAI', icon: v.openai },
+          { label: 'Claude', icon: siClaude },
+          { label: 'Replicate', icon: siReplicate }
+        ]
+      },
+      {
+        title: t.skillTitles.payments,
+        tools: [
+          { label: 'Braintree', icon: siBraintree },
+          { label: 'Mercado Pago', icon: siMercadopago }
+        ]
+      },
+      {
+        title: t.skillTitles.monitoring,
+        tools: [
+          { label: 'Sentry', icon: siSentry },
+          { label: 'Papertrail', icon: null }
+        ]
+      },
+      {
+        title: t.skillTitles.reporting,
+        tools: [
+          { label: 'Metabase', icon: siMetabase },
+          { label: 'Tableau', icon: v.tableau },
+          { label: 'Power BI', icon: v.powerBi }
+        ]
+      }
     ]
   }
 ];
@@ -285,8 +463,10 @@ const toolkitGroups = [
       </div></div></div></section>
 
       <section class="section" id="skills"><div class="container section-grid toolkit-layout"><div class="section-label">{t.toolkitLabel}</div><div><h2>{t.toolkitTitle}</h2><p class="lede">{t.toolkitLede}</p></div><div class="toolkit-groups">
-        {toolkitGroups.map(({ title, tools }) => <div class="toolkit-group"><h3>{title}</h3><div class="tool-badges">
-          {tools.map(({ label, icon }) => <span class="tool-badge"><svg class="tool-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d={icon.path}></path></svg><span>{label}</span></span>)}
+        {toolkitGroups.map(({ title, subgroups }) => <div class="toolkit-group"><h3>{title}</h3><div class="toolkit-subgroups">
+          {subgroups.map(({ title: subtitle, tools }) => <div class="toolkit-subgroup">{subtitle && <h4>{subtitle}</h4>}<div class="tool-badges">
+            {tools.map(({ label, icon }) => <span class="tool-badge">{icon && <svg class:list={['tool-icon', { 'tool-icon-line': 'viewBox' in icon }]} aria-hidden="true" viewBox={'viewBox' in icon ? icon.viewBox : '0 0 24 24'} focusable="false"><path fill-rule={'fillRule' in icon ? icon.fillRule : undefined} d={icon.path}></path></svg>}<span>{label}</span></span>)}
+          </div></div>)}
         </div></div>)}
       </div></div></section>
 
