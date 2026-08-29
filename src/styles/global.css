@@ -238,6 +238,56 @@ h1 {
 .card p { margin: 0; color: var(--muted); }
 .tags { color: var(--accent); font-size: 0.75rem; margin-top: 26px; }
 
+.project-list {
+  margin-top: 34px;
+  border-top: 1px solid var(--line);
+}
+
+.project-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.project-row h3 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+}
+
+.project-row p {
+  max-width: 700px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.project-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 650;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+}
+
+.project-action:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
 .timeline { display: grid; gap: 0; }
 .role {
   display: grid;
@@ -306,6 +356,8 @@ footer {
   .section { padding: 72px 0; }
   .section-grid { grid-template-columns: 1fr; gap: 28px; }
   .work-grid, .skills-grid { grid-template-columns: 1fr; }
+  .project-row { grid-template-columns: 1fr; gap: 14px; }
+  .project-actions { justify-content: flex-start; }
   .role { grid-template-columns: 1fr; gap: 8px; }
   .year { padding-top: 0; }
 }
