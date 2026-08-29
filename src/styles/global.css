@@ -306,17 +306,71 @@ h1 {
 .role summary { cursor: pointer; color: var(--text); font-weight: 650; }
 .role ul { color: var(--muted); padding-left: 20px; }
 
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-.skill-group {
-  padding: 24px 0;
+.toolkit-groups {
+  grid-column: 1 / -1;
+  margin-top: 34px;
   border-top: 1px solid var(--line);
 }
-.skill-group h3 { margin: 0 0 8px; font-size: 1rem; }
-.skill-group p { margin: 0; color: var(--muted); }
+
+.toolkit-group {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.28fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.toolkit-group h3 {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.tool-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tool-badge {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.2;
+  max-width: 100%;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+}
+
+.tool-badge span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tool-badge:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.tool-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  color: var(--muted);
+  transition: color .18s ease;
+}
+
+.tool-icon path { fill: currentColor; }
+.tool-badge:hover .tool-icon { color: var(--accent); }
 
 .education-item,
 .award-item {
@@ -355,9 +409,11 @@ footer {
   h1 { font-size: clamp(2.65rem, 13vw, 4.2rem); }
   .section { padding: 72px 0; }
   .section-grid { grid-template-columns: 1fr; gap: 28px; }
-  .work-grid, .skills-grid { grid-template-columns: 1fr; }
+  .work-grid { grid-template-columns: 1fr; }
   .project-row { grid-template-columns: 1fr; gap: 14px; }
   .project-actions { justify-content: flex-start; }
   .role { grid-template-columns: 1fr; gap: 8px; }
+  .toolkit-group { grid-template-columns: 1fr; gap: 14px; }
+  .toolkit-group h3 { margin-top: 0; }
   .year { padding-top: 0; }
 }
