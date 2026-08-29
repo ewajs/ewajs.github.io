@@ -1,0 +1,177 @@
+---
+import '../styles/global.css';
+
+type Locale = 'en' | 'es';
+interface Props { locale: Locale }
+
+const { locale } = Astro.props;
+
+const shared = {
+  skills: ['Python, Django, JavaScript, React, PostgreSQL, APIs', 'AWS, Docker, ECS, S3, SQS, CloudFront, CI/CD', 'Unity, C#, WebGL, ARKit, ARCore, AR Foundation']
+};
+
+const copy = {
+  en: {
+    description: 'Ezequiel Wajs — software engineer, technology leader and product builder based in Buenos Aires.',
+    title: 'Ezequiel Wajs — Software Engineer & Technology Leader', navLabel: 'Main navigation', homeLabel: 'Home',
+    nav: ['About', 'Work', 'Experience', 'Contact'], themeLight: 'Switch to light mode', themeDark: 'Switch to dark mode', languageLabel: 'Ver sitio en español',
+    location: 'Buenos Aires, Argentina', hero: ['Software engineer,', 'technology leader', '& product builder.'],
+    heroCopy: 'I build software products from idea to production — combining hands-on engineering, architecture, product thinking and team leadership.',
+    aboutLabel: 'About', aboutTitle: 'I like turning ambiguous problems into working systems.',
+    about: ["I'm a software engineer and technology leader based in Buenos Aires. I enjoy understanding a problem, shaping a product, designing the architecture, writing the software and getting it into the hands of real users.", 'My background is deliberately broad: web products, cloud infrastructure, data platforms, automation, augmented reality and 3D. Before working full-time in software, I studied Electronic Engineering and spent several years teaching Physics and Mathematics.', "I'm particularly drawn to projects where engineering, product thinking and experimentation meet."],
+    workLabel: 'Selected work', workTitle: "A few things I've built.", workLede: 'Professional systems, product experiments and engineering projects across different domains.', projectLabel: 'PROJECT',
+    experienceLabel: 'Experience', experienceTitle: 'From data to products to technology leadership.', moreDetails: 'More details',
+    toolkitLabel: 'Toolkit', toolkitTitle: 'Broad by design.', toolkitLede: 'I care more about picking simple tools for the problem than collecting frameworks.',
+    skillTitles: ['Product engineering', 'Infrastructure', '3D & spatial computing', 'Data & automation'], skillAutomation: 'Python, SQL, ETL, data processing, scraping & workflow automation',
+    educationLabel: 'Education', educationTitle: 'Engineering roots.',
+    education: [['Electronic Engineer — Universidad Tecnológica Nacional', 'Final project: AgroType, a low-cost automated plant phenotyping system built with Raspberry Pi, Python and a remote multi-user web platform.'], ['Physics Olympiads', 'Bronze Medal — Ibero-American Physics Olympiad · First Prize — Argentine Physics Olympiad'], ['Continuous learning', 'Coursework in Computer Science, Artificial Intelligence, Data Science, networking and software engineering.']],
+    contactLabel: 'Contact', contactTitle: 'Interested in building something useful?', contactLede: "I'm open to conversations around software engineering, technology leadership and product-focused roles.", contactLink: 'Connect on LinkedIn', builtWith: 'Built with Astro.',
+    projects: [
+      ['WNS Operations Platform', 'An internal platform for client information, documents, workflows and operational automation, designed and built as a long-term foundation for the firm.', 'DJANGO · POSTGRESQL · AWS · AUTOMATION'],
+      ['ArtPlacer', 'Product engineering across web applications, APIs, mobile augmented reality and browser-based 3D virtual exhibitions for the art industry.', 'WEB · UNITY · AR · 3D · PRODUCT ENGINEERING'],
+      ['explorar.ar', 'An experimental product for creating and managing AI-generated image, video, audio and 3D assets — built from product idea through architecture and implementation.', 'GENERATIVE AI · DJANGO · MULTIMEDIA · PRODUCT'],
+      ['AgroType', 'My Electronic Engineering final project: a low-cost automated plant phenotyping system combining hardware, remote operation and research data management.', 'PYTHON · RASPBERRY PI · HARDWARE · R&D']
+    ],
+    roles: [
+      ['2025 — NOW', 'IT Manager', 'WNS Asociados', 'Leading technology initiatives and an internal software team, with a focus on building systems that modernize and automate the firm’s operations.', ['Leading an in-house development team and defining technical priorities.', 'Designing and building an internal operations platform with Django, PostgreSQL and AWS.', 'Working across architecture, infrastructure, security, automation and product decisions.', 'Partnering directly with firm leadership and operational teams to turn workflows into software.']],
+      ['2020 — 2025', 'Lead Software Engineer', 'ArtPlacer', 'Built and evolved software products for galleries, artists and collectors across web, AR and 3D experiences.', ['Developed web products and APIs across multiple stacks and languages.', 'Worked on mobile augmented reality products using Unity and Flutter.', 'Designed and developed browser-based virtual exhibition experiences with Unity/WebGL.', 'Reviewed architecture and supported other engineers across the product stack.']],
+      ['2018 — 2020', 'Data Analyst → Scrum Master → Product Owner', 'ExxonMobil IT', 'Progressed from hands-on data and ETL engineering to Agile coordination and product ownership for global infrastructure analytics services.', ['Built reporting, ETL jobs and data-facing web applications using Python, JavaScript and SQL Server.', 'Coordinated a seven-person Agile team as Scrum Master.', 'Later managed two teams totaling roughly fifteen people as Product Owner.', 'Worked with OpenShift, GitLab CI, Splunk, Tableau and Power BI.']],
+      ['2009 — 2020', 'Earlier work', 'Teaching, science education & freelance AR', 'A mix of teaching Physics and Mathematics, coaching Physics Olympiad students, laboratory work and freelance augmented reality development.', ['Taught high-school Mathematics and Physics and worked as a Physics laboratory assistant.', 'Coached students preparing for Physics Olympiads.', 'Mentored a student aerospace instrumentation project in partnership with CONAE.', 'Developed an AR mobile app for visualizing lighting products in real spaces.']]
+    ]
+  },
+  es: {
+    description: 'Ezequiel Wajs — ingeniero de software, líder tecnológico y creador de productos en Buenos Aires.',
+    title: 'Ezequiel Wajs — Ingeniero de software y líder tecnológico', navLabel: 'Navegación principal', homeLabel: 'Inicio',
+    nav: ['Acerca de mí', 'Proyectos', 'Experiencia', 'Contacto'], themeLight: 'Cambiar al modo claro', themeDark: 'Cambiar al modo oscuro', languageLabel: 'View site in English',
+    location: 'Buenos Aires, Argentina', hero: ['Ingeniero de software,', 'líder tecnológico', 'y creador de productos.'],
+    heroCopy: 'Construyo productos de software desde la idea hasta producción, combinando ingeniería, arquitectura, visión de producto y liderazgo de equipos.',
+    aboutLabel: 'Acerca de mí', aboutTitle: 'Me gusta convertir problemas ambiguos en sistemas que funcionan.',
+    about: ['Soy ingeniero de software y líder tecnológico en Buenos Aires. Disfruto entender un problema, dar forma a un producto, diseñar su arquitectura, escribir el software y ponerlo en manos de usuarios reales.', 'Mi experiencia es deliberadamente amplia: productos web, infraestructura en la nube, plataformas de datos, automatización, realidad aumentada y 3D. Antes de dedicarme de lleno al software, estudié Ingeniería Electrónica y enseñé Física y Matemática durante varios años.', 'Me atraen especialmente los proyectos donde se cruzan la ingeniería, la visión de producto y la experimentación.'],
+    workLabel: 'Proyectos seleccionados', workTitle: 'Algunas cosas que construí.', workLede: 'Sistemas profesionales, experimentos de producto y proyectos de ingeniería en distintos ámbitos.', projectLabel: 'PROYECTO',
+    experienceLabel: 'Experiencia', experienceTitle: 'De los datos a los productos y al liderazgo tecnológico.', moreDetails: 'Más detalles',
+    toolkitLabel: 'Herramientas', toolkitTitle: 'Amplio, por elección.', toolkitLede: 'Me importa más elegir herramientas simples para cada problema que acumular frameworks.',
+    skillTitles: ['Ingeniería de producto', 'Infraestructura', '3D y computación espacial', 'Datos y automatización'], skillAutomation: 'Python, SQL, ETL, procesamiento de datos, scraping y automatización de flujos',
+    educationLabel: 'Educación', educationTitle: 'Raíces en la ingeniería.',
+    education: [['Ingeniero Electrónico — Universidad Tecnológica Nacional', 'Proyecto final: AgroType, un sistema automatizado y de bajo costo para fenotipado de plantas, construido con Raspberry Pi, Python y una plataforma web remota multiusuario.'], ['Olimpíadas de Física', 'Medalla de Bronce — Olimpíada Iberoamericana de Física · Primer Premio — Olimpíada Argentina de Física'], ['Aprendizaje continuo', 'Cursos de Ciencias de la Computación, Inteligencia Artificial, Ciencia de Datos, redes e ingeniería de software.']],
+    contactLabel: 'Contacto', contactTitle: '¿Te interesa construir algo útil?', contactLede: 'Estoy abierto a conversar sobre ingeniería de software, liderazgo tecnológico y roles con foco en producto.', contactLink: 'Contactame por LinkedIn', builtWith: 'Hecho con Astro.',
+    projects: [
+      ['Plataforma de operaciones de WNS', 'Una plataforma interna para información de clientes, documentos, flujos de trabajo y automatización operativa, diseñada y construida como base de largo plazo para la firma.', 'DJANGO · POSTGRESQL · AWS · AUTOMATIZACIÓN'],
+      ['ArtPlacer', 'Ingeniería de producto en aplicaciones web, APIs, realidad aumentada móvil y exhibiciones virtuales 3D en el navegador para la industria del arte.', 'WEB · UNITY · RA · 3D · INGENIERÍA DE PRODUCTO'],
+      ['explorar.ar', 'Un producto experimental para crear y gestionar imágenes, video, audio y recursos 3D generados con IA, desarrollado desde la idea hasta la arquitectura y la implementación.', 'IA GENERATIVA · DJANGO · MULTIMEDIA · PRODUCTO'],
+      ['AgroType', 'Mi proyecto final de Ingeniería Electrónica: un sistema automatizado y de bajo costo para fenotipado de plantas que combina hardware, operación remota y gestión de datos de investigación.', 'PYTHON · RASPBERRY PI · HARDWARE · I+D']
+    ],
+    roles: [
+      ['2025 — HOY', 'IT Manager', 'WNS Asociados', 'Lidero iniciativas tecnológicas y un equipo interno de software, con foco en construir sistemas que modernizan y automatizan las operaciones de la firma.', ['Lidero un equipo interno de desarrollo y defino prioridades técnicas.', 'Diseño y construyo una plataforma interna de operaciones con Django, PostgreSQL y AWS.', 'Trabajo en arquitectura, infraestructura, seguridad, automatización y decisiones de producto.', 'Colaboro directamente con la dirección y los equipos operativos para transformar procesos en software.']],
+      ['2020 — 2025', 'Lead Software Engineer', 'ArtPlacer', 'Construí y evolucioné productos de software para galerías, artistas y coleccionistas, incluyendo experiencias web, de RA y 3D.', ['Desarrollé productos web y APIs en múltiples stacks y lenguajes.', 'Trabajé en productos móviles de realidad aumentada con Unity y Flutter.', 'Diseñé y desarrollé experiencias de exhibiciones virtuales en el navegador con Unity/WebGL.', 'Revisé arquitecturas y acompañé a otros ingenieros a lo largo del stack de producto.']],
+      ['2018 — 2020', 'Data Analyst → Scrum Master → Product Owner', 'ExxonMobil IT', 'Pasé de la ingeniería práctica de datos y ETL a la coordinación Agile y la gestión de producto para servicios globales de analítica de infraestructura.', ['Construí reportes, procesos ETL y aplicaciones web orientadas a datos con Python, JavaScript y SQL Server.', 'Coordiné un equipo Agile de siete personas como Scrum Master.', 'Luego gestioné dos equipos de unas quince personas en total como Product Owner.', 'Trabajé con OpenShift, GitLab CI, Splunk, Tableau y Power BI.']],
+      ['2009 — 2020', 'Trabajos anteriores', 'Docencia, educación científica y RA freelance', 'Una combinación de docencia en Física y Matemática, preparación de estudiantes para Olimpíadas de Física, trabajo de laboratorio y desarrollo freelance de realidad aumentada.', ['Enseñé Matemática y Física en secundaria y trabajé como ayudante de laboratorio de Física.', 'Preparé estudiantes para las Olimpíadas de Física.', 'Acompañé un proyecto estudiantil de instrumentación aeroespacial en conjunto con CONAE.', 'Desarrollé una app móvil de RA para visualizar productos de iluminación en espacios reales.']]
+    ]
+  }
+} as const;
+
+const t = copy[locale];
+const languageHref = locale === 'en' ? `${import.meta.env.BASE_URL}es/` : import.meta.env.BASE_URL;
+const alternateLocale = locale === 'en' ? 'es' : 'en';
+const canonicalUrl = new URL(locale === 'en' ? '' : 'es/', Astro.site);
+const alternateUrl = new URL(locale === 'en' ? 'es/' : '', Astro.site);
+const navTargets = ['about', 'work', 'experience', 'contact'];
+const skillDescriptions = [...shared.skills, t.skillAutomation];
+---
+
+<!doctype html>
+<html lang={locale} data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={t.description} />
+    <meta name="theme-color" content="#111311" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang={alternateLocale} href={alternateUrl} />
+    <link rel="alternate" hreflang="x-default" href={new URL('', Astro.site)} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'es_AR'} />
+    <title>{t.title}</title>
+    <script is:inline>
+      (() => {
+        let theme = 'dark';
+        try {
+          const savedTheme = localStorage.getItem('theme');
+          if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme;
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="#top" aria-label={t.homeLabel}>EW</a>
+        <div class="nav-actions">
+          <nav class="nav-links" aria-label={t.navLabel}>{t.nav.map((label, i) => <a href={`#${navTargets[i]}`}>{label}</a>)}</nav>
+          <div class="site-controls">
+            <a class="control-button language-switch" href={languageHref} lang={alternateLocale} hreflang={alternateLocale} aria-label={t.languageLabel}>{alternateLocale.toUpperCase()}</a>
+            <button class="control-button theme-toggle" type="button" data-light-label={t.themeLight} data-dark-label={t.themeDark} aria-label={t.themeLight} title={t.themeLight}>
+              <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span><span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero"><div class="container">
+        <div class="eyebrow">{t.location}</div><h1>{t.hero.map((line, i) => <>{line}{i < t.hero.length - 1 && <br />}</>)}</h1>
+        <p class="hero-copy">{t.heroCopy}</p>
+        <div class="hero-links"><a class="button" href="https://github.com/ewajs" target="_blank" rel="noreferrer">GitHub ↗</a><a class="button" href="https://www.linkedin.com/in/ezequielwajs/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div>
+      </div></section>
+
+      <section class="section" id="about"><div class="container section-grid"><div class="section-label">{t.aboutLabel}</div><div class="about-copy"><h2>{t.aboutTitle}</h2>{t.about.map((p, i) => <p class:list={{ lede: i === 0 }}>{p}</p>)}</div></div></section>
+
+      <section class="section" id="work"><div class="container"><div class="section-label">{t.workLabel}</div><h2>{t.workTitle}</h2><p class="lede">{t.workLede}</p><div class="work-grid">
+        {t.projects.map(([title, description, tags]) => <article class="card"><div><div class="meta">{t.projectLabel}</div><h3>{title}</h3><p>{description}</p></div><div class="tags">{tags}</div></article>)}
+      </div></div></section>
+
+      <section class="section" id="experience"><div class="container section-grid"><div class="section-label">{t.experienceLabel}</div><div><h2>{t.experienceTitle}</h2><div class="timeline">
+        {t.roles.map(([years, title, company, summary, details]) => <article class="role"><div class="year">{years}</div><div><h3>{title}</h3><div class="company">{company}</div><p>{summary}</p><details><summary>{t.moreDetails}</summary><ul>{details.map((detail) => <li>{detail}</li>)}</ul></details></div></article>)}
+      </div></div></div></section>
+
+      <section class="section" id="skills"><div class="container section-grid"><div class="section-label">{t.toolkitLabel}</div><div><h2>{t.toolkitTitle}</h2><p class="lede">{t.toolkitLede}</p><div class="skills-grid">
+        {t.skillTitles.map((title, i) => <div class="skill-group"><h3>{title}</h3><p>{skillDescriptions[i]}</p></div>)}
+      </div></div></div></section>
+
+      <section class="section" id="education"><div class="container section-grid"><div class="section-label">{t.educationLabel}</div><div><h2>{t.educationTitle}</h2>
+        {t.education.map(([title, description], i) => <div class={i === 1 ? 'award-item' : 'education-item'}><h3>{title}</h3><p>{description}</p></div>)}
+      </div></div></section>
+
+      <section class="section contact" id="contact"><div class="container section-grid"><div class="section-label">{t.contactLabel}</div><div><h2>{t.contactTitle}</h2><p class="lede">{t.contactLede}</p><a class="contact-link" href="https://www.linkedin.com/in/ezequielwajs/" target="_blank" rel="noreferrer">{t.contactLink} ↗</a></div></div></section>
+    </main>
+
+    <footer><div class="container">© {new Date().getFullYear()} Ezequiel Wajs · {t.builtWith}</div></footer>
+
+    <script>
+      const root = document.documentElement;
+      const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
+      const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      const languageSwitch = document.querySelector<HTMLAnchorElement>('.language-switch');
+      const updateThemeControl = () => {
+        if (!toggle) return;
+        const isDark = root.dataset.theme === 'dark';
+        const label = isDark ? toggle.dataset.lightLabel : toggle.dataset.darkLabel;
+        if (label) { toggle.setAttribute('aria-label', label); toggle.title = label; }
+        toggle.setAttribute('aria-pressed', String(!isDark));
+        if (themeColor) themeColor.content = isDark ? '#111311' : '#f4f3ef';
+      };
+      updateThemeControl();
+      toggle?.addEventListener('click', () => {
+        const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = theme; root.style.colorScheme = theme;
+        try { localStorage.setItem('theme', theme); } catch {}
+        updateThemeControl();
+      });
+      languageSwitch?.addEventListener('click', () => { if (location.hash) languageSwitch.hash = location.hash; });
+    </script>
+  </body>
+</html>
