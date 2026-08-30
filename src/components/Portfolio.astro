@@ -98,7 +98,11 @@ const copy = {
       ar: '3D & augmented reality', media: 'Image & video processing', ai: 'AI Platforms'
     },
     educationLabel: 'Education', educationTitle: 'Education and training.',
-    education: [['Electronic Engineer — Universidad Tecnológica Nacional', 'Final project: AgroType, a low-cost automated plant phenotyping system built with Raspberry Pi, Python and a remote multi-user web platform.'], ['Physics Olympiads', 'Bronze Medal — Ibero-American Physics Olympiad · First Prize — Argentine Physics Olympiad'], ['Continuous learning', 'Coursework in Computer Science, Artificial Intelligence, Data Science, networking and software engineering.']],
+    education: [
+      ['Electronic Engineer', 'Universidad Tecnológica Nacional', '2011 — 2018', 'Final project: AgroType, a low-cost automated plant phenotyping system built with Raspberry Pi, Python and a remote multi-user web platform.'],
+      ['Physics Olympiads', 'Argentine & Ibero-American Physics Olympiads', '2006 — 2008', 'Bronze Medal — Ibero-American Physics Olympiad · First Prize — Argentine Physics Olympiad'],
+      ['Continuous learning', 'Online courses and certifications', '2018 — now', 'Coursework in Computer Science, Artificial Intelligence, Data Science, networking and software engineering.']
+    ],
     resumeLabel: 'Resume', resumeFile: '/resume-en.pdf',
     contactLabel: 'Contact', contactTitle: 'Want to get in touch?', contactLede: 'You can find me on LinkedIn if you would like to talk about software, IT or potential roles.', contactLink: 'LinkedIn', builtWith: 'Made with Astro.',
     projects: [
@@ -147,7 +151,12 @@ const copy = {
       ar: '3D y realidad aumentada', media: 'Procesamiento de imagen y video', ai: 'Plataformas de IA'
     },
     educationLabel: 'Cuándo aprendí', educationTitle: 'Educación y formación',
-    education: [['Ingeniero Electrónico — Universidad Tecnológica Nacional', 'sdafas'], ['Olimpíadas de Física', 'Medalla de Bronce — Olimpíada Iberoamericana de Física · Primer Premio — Olimpíada Argentina de Física'], ['Aprendizaje continuo', 'Cursos de Ciencias de la Computación, Inteligencia Artificial, Ciencia de Datos, redes e ingeniería de software.']],
+    education: [
+      ['Ingeniero Electrónico', 'Universidad Tecnológica Nacional', '2009 — 2020', 'Proyecto final: AgroType, un sistema automatizado y de bajo costo para fenotipado de plantas, con Raspberry Pi, Python y una plataforma web remota multiusuario.'],
+      ['Bachiller Técnico con Orientación en Electrónica', 'Escuela Técnica ORT', '2003 — 2008', ''],
+      ['Olimpíadas de Física', 'Olimpíada Argentina e Iberoamericana de Física', '2006 — 2007', 'Primer Premio — Olimpíada Argentina de Física (2006) - Medalla de Bronce — Olimpíada Iberoamericana de Física (2007)'],
+      ['Aprendizaje continuo', 'Cursos y certificaciones online', '2009 — hoy', 'Cursos de Ciencias de la Computación, Inteligencia Artificial, Ciencia de Datos, redes e ingeniería de software.']
+    ],
     resumeLabel: 'CV', resumeFile: '/cv-es.pdf',
     contactLabel: 'Contacto', contactTitle: '¿Querés contactarme?', contactLede: 'Podés encontrarme en LinkedIn si querés conversar sobre software, IT o alguna oportunidad laboral.', contactLink: 'LinkedIn', builtWith: 'Hecho con Astro.',
     projects: [
@@ -549,7 +558,7 @@ const toolkitGroups = [
       </div></div></section>
 
       <section class="section" id="education"><div class="container section-grid"><div class="section-label">{t.educationLabel}</div><div><h2>{t.educationTitle}</h2>
-        {t.education.map(([title, description], i) => <div class={i === 1 ? 'award-item' : 'education-item'}><h3>{title}</h3><p>{description}</p></div>)}
+        {t.education.map(([title, where, dates, description], i) => <div class={i === 1 ? 'award-item' : 'education-item'}><h3>{title}</h3><div class="education-where">{where}</div><div class="education-dates">{dates}</div><p>{description}</p></div>)}
       </div></div></section>
 
       <section class="section contact" id="contact"><div class="container section-grid"><div class="section-label">{t.contactLabel}</div><div><h2>{t.contactTitle}</h2><p class="lede">{t.contactLede}</p><a class="contact-link" href="https://www.linkedin.com/in/ezequielwajs/" target="_blank" rel="noreferrer">{t.contactLink} ↗</a></div></div></section>

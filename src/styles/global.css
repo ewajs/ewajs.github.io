@@ -455,7 +455,14 @@ h1 {
   border-top: 1px solid var(--line);
 }
 .education-item h3,
-.award-item h3 { margin: 0 0 5px; font-size: 1.1rem; }
+.award-item h3 { margin: 0 0 3px; font-size: 1.1rem; }
+.education-where { color: var(--accent); font-weight: 650; }
+.education-dates {
+  margin: 2px 0 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
 .education-item p,
 .award-item p { margin: 0; color: var(--muted); }
 
