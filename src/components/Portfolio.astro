@@ -77,10 +77,10 @@ const copy = {
     title: 'Ezequiel Wajs — Software Engineer', navLabel: 'Main navigation', homeLabel: 'Home',
     nav: ['About', 'Experience', 'Toolkit', 'Education', 'Contact'], themeLight: 'Switch to light mode', themeDark: 'Switch to dark mode', languageLabel: 'Ver sitio en español',
     location: 'Buenos Aires, Argentina', hero: ['Software engineer'],
-    heroCopy: 'I work across software development, architecture and IT, and I also have experience leading technical teams.',
+    heroCopy: 'Electronics Engineer turned programmer. I work and lead teams developing technological solutions.',
     aboutLabel: 'About', aboutTitle: 'I like understanding problems and finding practical ways to solve them.',
     about: ["I'm a software engineer based in Buenos Aires. My work usually involves understanding what is needed, deciding on a technical approach and implementing it.", 'I have worked on web applications, cloud infrastructure, data systems, automation, augmented reality and 3D. Before moving into software full-time, I studied Electronic Engineering and taught Physics and Mathematics.', 'I prefer straightforward solutions, clear communication and tools that fit the problem.'],
-    projectLabel: 'PROJECT', builtLabel: "What I've built", publishedLabel: "What I've published", workedLabel: "Where I've worked",
+    builtLabel: "What I've built", publishedLabel: "What I've published", workedLabel: "Where I've worked",
     sourceLabel: 'GitHub', liveLabel: 'Live',
     experienceLabel: 'Experience', experienceTitle: 'Work across software, data and IT.', moreDetails: 'More details',
     toolkitLabel: 'Toolkit', toolkitTitle: 'Tools I work with.', toolkitPickerLabel: 'Choose a toolkit category', toolkitLede: 'I try to use simple, reliable tools that make sense for the job.',
@@ -99,6 +99,7 @@ const copy = {
     },
     educationLabel: 'Education', educationTitle: 'Education and training.',
     education: [['Electronic Engineer — Universidad Tecnológica Nacional', 'Final project: AgroType, a low-cost automated plant phenotyping system built with Raspberry Pi, Python and a remote multi-user web platform.'], ['Physics Olympiads', 'Bronze Medal — Ibero-American Physics Olympiad · First Prize — Argentine Physics Olympiad'], ['Continuous learning', 'Coursework in Computer Science, Artificial Intelligence, Data Science, networking and software engineering.']],
+    resumeLabel: 'Resume', resumeFile: '/resume-en.pdf',
     contactLabel: 'Contact', contactTitle: 'Want to get in touch?', contactLede: 'You can find me on LinkedIn if you would like to talk about software, IT or potential roles.', contactLink: 'LinkedIn', builtWith: 'Made with Astro.',
     projects: [
       ['WNS Operations Platform', 'An internal platform used to manage client information, documents, workflows and operational automation.', 'DJANGO · POSTGRESQL · AWS · AUTOMATION'],
@@ -123,15 +124,15 @@ const copy = {
   es: {
     description: 'Ezequiel Wajs — ingeniero de software en Buenos Aires.',
     title: 'Ezequiel Wajs — Ingeniero de software', navLabel: 'Navegación principal', homeLabel: 'Inicio',
-    nav: ['Acerca de mí', 'Experiencia', 'Herramientas', 'Educación', 'Contacto'], themeLight: 'Cambiar al modo claro', themeDark: 'Cambiar al modo oscuro', languageLabel: 'View site in English',
+    nav: ['Quién', 'Qué', 'Cómo', 'Cuándo', 'Dónde'], themeLight: 'Cambiar al modo claro', themeDark: 'Cambiar al modo oscuro', languageLabel: 'View site in English',
     location: 'Buenos Aires, Argentina', hero: ['Ingeniero de software'],
-    heroCopy: 'Trabajo en desarrollo de software, arquitectura e IT, y también tengo experiencia coordinando equipos técnicos.',
-    aboutLabel: 'Acerca de mí', aboutTitle: 'Me gusta entender los problemas y buscar formas prácticas de resolverlos.',
-    about: ['Soy ingeniero de software y vivo en Buenos Aires. Mi trabajo suele incluir entender qué hace falta, decidir un enfoque técnico e implementarlo.', 'Trabajé con aplicaciones web, infraestructura en la nube, sistemas de datos, automatización, realidad aumentada y 3D. Antes de dedicarme de lleno al software, estudié Ingeniería Electrónica y enseñé Física y Matemática.', 'Prefiero las soluciones simples, la comunicación clara y las herramientas adecuadas para cada problema.'],
-    projectLabel: 'PROYECTO', builtLabel: 'Lo que construí', publishedLabel: 'Lo que publiqué', workedLabel: 'Dónde trabajé',
+    heroCopy: 'Ingeniero Electrónico devenido en programador. Trabajo y lidero equipos desarrollando soluciones tecnológicas.',
+    aboutLabel: 'Quién soy', aboutTitle: 'Me gusta resolver problemas con tecnología, creatividad e ingenio.',
+    about: ['Los temas que más me interesan son la Programación, la Ciencia, la Tecnología, la Astronomía, la Exploración Espacial.', 'Trabajé con aplicaciones web, infraestructura en la nube, sistemas de datos, automatización, realidad aumentada y 3D. Antes de dedicarme de lleno al software, estudié Ingeniería Electrónica y enseñé Física y Matemática en una escuela secundaria.', 'Valoro la simpleza, la practicidad y la elegancia en las soluciones. Me gusta trabajar en equipo, aprender cosas nuevas y compartir lo que sé sobre las cosas que me interesan. Valoro la comunicación clara y disfruto pensar en soluciones originales que utilicen las herramientas adecuadas para cada problema.'],
+    builtLabel: 'Algunos proyectos en los que trabajé', publishedLabel: 'Algunas cositas que hice', workedLabel: 'Lugares dónde trabajé',
     sourceLabel: 'GitHub', liveLabel: 'Sitio',
-    experienceLabel: 'Experiencia', experienceTitle: 'Trabajo en software, datos e IT.', moreDetails: 'Más detalles',
-    toolkitLabel: 'Herramientas', toolkitTitle: 'Herramientas con las que trabajo.', toolkitPickerLabel: 'Elegí una categoría de herramientas', toolkitLede: 'Trato de usar herramientas simples y confiables que tengan sentido para cada trabajo.',
+    experienceLabel: 'Qué hice', experienceTitle: 'Experiencia profesional', moreDetails: 'Más detalles',
+    toolkitLabel: 'Cómo hago lo que hago', toolkitTitle: 'Herramientas con las que trabajo', toolkitPickerLabel: 'Elegí una categoría de herramientas', toolkitLede: 'Algunas de las cosas que fui aprendiendo trabajando en distintos proyectos y empresas. Me gusta usar herramientas simples, confiables y que tengan sentido para el trabajo que hay que hacer.',
     skillTitles: {
       // Tabs
       languages: 'SO, Lenguajes y Frameworks', cloud: 'Cloud e Infraestructura',
@@ -145,27 +146,28 @@ const copy = {
       databases: 'Bases de datos', etl: 'ETL, automatización y scraping', reporting: 'Reportes y BI',
       ar: '3D y realidad aumentada', media: 'Procesamiento de imagen y video', ai: 'Plataformas de IA'
     },
-    educationLabel: 'Educación', educationTitle: 'Educación y formación.',
-    education: [['Ingeniero Electrónico — Universidad Tecnológica Nacional', 'Proyecto final: AgroType, un sistema automatizado y de bajo costo para fenotipado de plantas, construido con Raspberry Pi, Python y una plataforma web remota multiusuario.'], ['Olimpíadas de Física', 'Medalla de Bronce — Olimpíada Iberoamericana de Física · Primer Premio — Olimpíada Argentina de Física'], ['Aprendizaje continuo', 'Cursos de Ciencias de la Computación, Inteligencia Artificial, Ciencia de Datos, redes e ingeniería de software.']],
+    educationLabel: 'Cuándo aprendí', educationTitle: 'Educación y formación',
+    education: [['Ingeniero Electrónico — Universidad Tecnológica Nacional', 'sdafas'], ['Olimpíadas de Física', 'Medalla de Bronce — Olimpíada Iberoamericana de Física · Primer Premio — Olimpíada Argentina de Física'], ['Aprendizaje continuo', 'Cursos de Ciencias de la Computación, Inteligencia Artificial, Ciencia de Datos, redes e ingeniería de software.']],
+    resumeLabel: 'CV', resumeFile: '/cv-es.pdf',
     contactLabel: 'Contacto', contactTitle: '¿Querés contactarme?', contactLede: 'Podés encontrarme en LinkedIn si querés conversar sobre software, IT o alguna oportunidad laboral.', contactLink: 'LinkedIn', builtWith: 'Hecho con Astro.',
     projects: [
-      ['Plataforma de operaciones de WNS', 'Una plataforma interna para gestionar información de clientes, documentos, flujos de trabajo y automatizaciones operativas.', 'DJANGO · POSTGRESQL · AWS · AUTOMATIZACIÓN'],
-      ['ArtPlacer', 'Aplicaciones web, APIs, realidad aumentada móvil y exhibiciones 3D en el navegador para galerías, artistas y coleccionistas.', 'WEB · UNITY · RA · 3D · DESARROLLO DE SOFTWARE'],
-      ['Vamo', 'Una agregadora de ticketeras que permite buscar entradas para actividades culturales, centralizando 11 ticketeras de Argentina.', 'WEB · BÚSQUEDA · INTEGRACIONES · CULTURA'],
-      ['explor.ar', 'Un proyecto personal para crear y gestionar archivos de imagen, video, audio y 3D generados con IA.', 'IA GENERATIVA · DJANGO · MULTIMEDIA'],
-      ['AgroType', 'Mi proyecto final de Ingeniería Electrónica: un sistema automatizado y de bajo costo para fenotipado de plantas, operación remota y gestión de datos de investigación.', 'PYTHON · RASPBERRY PI · HARDWARE · I+D']
+      ['Plataforma de WNS & Asociados', 'Soy el Gerente de IT y lidero el desarrollo de una plataforma de gestión, automatización y procesamiento automático de datos fiscales de un estudio contable.', 'TTRABAJO FULL-TIME'],
+      ['ArtPlacer', 'Fui el Lead Software Engineer de una SaaS produciendo productos y herramientas web como editores gráficos, exhibiciones virtuales y proyectos de realidad aumentada para artistas y galeristas.', 'TTRABAJO FULL-TIME'],
+      ['explor.ar', 'Plataforma de generación de contenido multimedia con IA oreciendo una amplia biblioteca de modelos de Voz, Imagen, Video y 3D para crear contenido, aumentarlo con anotaciones y experiencias de RA y compartirlo online.', 'PROYECTO'],
+      ['Vamo', 'Una plataforma de agregación de ticketeras de eventos culturales de Argentna, usando WebScrapping, IA y Geololalización para ofrecer una experiencia de búsqueda integral.', 'EMPRENDIMIENTO'],
+      ['AgroType', 'Proyecto final de Ingeniería Electrónica, Fenotipadora de bajo costo: un sistema automatizado para medición de parámetros de plantas, operación remota y gestión de datos de investigación.', 'TESIS / PROYECTO FINAL']
     ],
     publicProjects: [
-      ['Solar System Explorer', 'Un proyecto interactivo de astronomía publicado en GitHub Pages.', 'https://github.com/ewajs/SolarSystemExplorer', 'https://ewajs.github.io/SolarSystemExplorer/'],
+      ['Solar System Explorer', 'Un proyecto interactivo 3D del Sistema Solar.', 'https://github.com/ewajs/SolarSystemExplorer', 'https://ewajs.github.io/SolarSystemExplorer/'],
       ['Game of Life', 'Una versión web del Juego de la Vida de Conway.', 'https://github.com/ewajs/GameOfLife', 'https://ewajs.github.io/GameOfLife/'],
-      ['ejercitAR', 'Un proyecto educativo público publicado en GitHub Pages.', 'https://github.com/ewajs/ejercitAR', 'https://ewajs.github.io/ejercitAR/?ex_id=1']
+      ['ejercitAR', 'Tutoriales 3D y RA para hacer ejercicio.', 'https://github.com/ewajs/ejercitAR', 'https://ewajs.github.io/ejercitAR/?ex_id=1']
     ],
     roles: [
-      ['2025 — HOY', 'IT Manager', 'WNS Asociados', 'Gestiono el trabajo de IT de la firma y coordino su equipo interno de software.', ['Coordino el equipo interno de desarrollo y defino prioridades técnicas.', 'Desarrollo y mantengo una plataforma interna de operaciones con Django, PostgreSQL y AWS.', 'Trabajo en arquitectura, infraestructura, seguridad y automatización.', 'Trabajo directamente con la dirección y los equipos operativos para mejorar procesos internos.']],
-      ['2020 — 2025', 'Lead Software Engineer', 'ArtPlacer', 'Trabajé en software para galerías, artistas y coleccionistas, incluyendo web, RA y 3D.', ['Desarrollé aplicaciones web y APIs en distintos stacks y lenguajes.', 'Trabajé en aplicaciones móviles de realidad aumentada con Unity y Flutter.', 'Desarrollé exhibiciones virtuales en el navegador con Unity/WebGL.', 'Revisé decisiones técnicas y acompañé a otros ingenieros.']],
-      ['2018 — 2020', 'Data Analyst → Scrum Master → Product Owner', 'ExxonMobil IT', 'Empecé en desarrollo de datos y ETL, y después pasé a la coordinación de equipos y gestión de producto para servicios de analítica de infraestructura.', ['Desarrollé reportes, procesos ETL y aplicaciones de datos con Python, JavaScript y SQL Server.', 'Coordiné un equipo Agile de siete personas como Scrum Master.', 'Luego gestioné dos equipos de unas quince personas en total como Product Owner.', 'Trabajé con OpenShift, GitLab CI, Splunk, Tableau y Power BI.']],
-      ['2019', 'Desarrollador Mobile AR Freelance', 'Leuk Iluminación', 'Desarrollé Leuk, una app mobile para Android y iOS que permitía probar lámparas en espacios reales con realidad aumentada.', ['Desarrollé la app mobile Leuk en modalidad freelance para Android y iOS.', 'Construí una experiencia de realidad aumentada para probar luminarias antes de ubicarlas en un ambiente.']],
-      ['2009 — 2020', 'Trabajos anteriores en educación', 'Escuela ORT', 'Trabajo educativo centrado en la enseñanza de Física y Matemática en secundaria en Escuela ORT.', ['Enseñé Física y Matemática en secundaria en Escuela ORT.', 'Preparé estudiantes para Olimpíadas de Física y acompañé proyectos de educación científica.']]
+      ['2025 — HOY', 'Gerente de IT', 'WNS & Asociados', 'Lidero el equipo de Ingeniería de Software desarrollando soluciones de automatización contable y fiscal.', ['Coordino el equipo interno de más de 10 programadores.', 'Lidero la arquitectura y desarrollo de una plataforma interna de operaciones con Django, HTMX, PostgreSQL y AWS.', 'Responsable de la estrategia tecnológica y la implementación de soluciones innovadoras.', 'Trabajo directamente con la dirección y los equipos operativos para mejorar procesos internos.']],
+      ['2020 — 2025', 'Lead Software Engineer', 'ArtPlacer', 'Trabajé en una plataforma SaaS desarrollando solucioones de Marketing de Arte digital para galerías, artistas y coleccionistas.', ['Desarrollé aplicaciones web y APIs en distintos stacks y lenguajes, principalmente PHP y JavaScript.', 'Trabajé en aplicaciones móviles de realidad aumentada con Unity y Flutter.', 'Desarrollé exhibiciones virtuales en el navegador con Unity/WebGL.', 'Responsable de decisiones técnicas y acompañamiento a otros ingenieros.']],
+      ['2018 — 2020', 'Data Engineer → Scrum Master → Product Owner', 'ExxonMobil IT', 'Empecé en ingeniería de datos y ETL, y después pasé a la coordinación de equipos y gestión de producto para servicios de analítica de infraestructura.', ['Desarrollé reportes, procesos ETL y aplicaciones de datos con Python, JavaScript y SQL Server.', 'Coordiné un equipo Agile de siete personas como Scrum Master.', 'Luego gestioné dos equipos de unas quince personas en total como Product Owner.', 'Trabajé con OpenShift, GitLab CI, Splunk, Tableau y Power BI.']],
+      ['2019', 'Desarrollador Mobile AR Freelance', 'Leuk Iluminación', 'Desarrollé Leuk, una app mobile para Android y iOS que permitía probar lámparas en espacios reales con realidad aumentada.', ['Construí una experiencia de realidad aumentada para probar luminarias antes de ubicarlas en un ambiente.']],
+      ['2009 — 2020', 'Docente de Física y Matemática', 'Escuela ORT', 'Trabajo educativo centrado en la enseñanza de Física y Matemática en secundaria en Escuela ORT.', ['Enseñé Física y Matemática en secundaria en Escuela ORT.', 'Preparé estudiantes para Olimpíadas de Física y acompañé proyectos de educación científica.']]
     ]
   }
 } as const;
@@ -515,20 +517,20 @@ const toolkitGroups = [
       <section class="hero"><div class="container">
         <div class="eyebrow">{t.location}</div><h1>{t.hero.map((line, i) => <>{line}{i < t.hero.length - 1 && <br />}</>)}</h1>
         <p class="hero-copy">{t.heroCopy}</p>
-        <div class="hero-links"><a class="button" href="https://github.com/ewajs" target="_blank" rel="noreferrer">GitHub ↗</a><a class="button" href="https://www.linkedin.com/in/ezequielwajs/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div>
+        <div class="hero-links"><a class="button" href="https://github.com/ewajs" target="_blank" rel="noreferrer">GitHub ↗</a><a class="button" href="https://www.linkedin.com/in/ezequielwajs/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a class="button" href={t.resumeFile} download>{t.resumeLabel} ↓</a></div>
       </div></section>
 
       <section class="section" id="about"><div class="container section-grid"><div class="section-label">{t.aboutLabel}</div><div class="about-copy"><h2>{t.aboutTitle}</h2>{t.about.map((p, i) => <p class:list={{ lede: i === 0 }}>{p}</p>)}</div></div></section>
 
       <section class="section" id="experience"><div class="container section-grid"><div class="section-label">{t.experienceLabel}</div><div><h2>{t.experienceTitle}</h2></div><div class="exp-groups">
         <div class="exp-group"><h3>{t.builtLabel}</h3><div class="work-grid">
-          {t.projects.map(([title, description, tags]) => <article class="card"><div><div class="meta">{t.projectLabel}</div><h4>{projectUrls[title] ? <a href={projectUrls[title]} target="_blank" rel="noreferrer">{title}</a> : title}</h4><p>{description}</p></div><div class="tags">{tags}</div></article>)}
-        </div></div>
-        <div class="exp-group"><h3>{t.publishedLabel}</h3><div class="project-list">
-          {t.publicProjects.map(([title, description, sourceUrl, liveUrl]) => <article class="project-row"><div><h4><a href={liveUrl} target="_blank" rel="noreferrer">{title}</a></h4><p>{description}</p></div><div class="project-actions"><a class="project-action" href={liveUrl} target="_blank" rel="noreferrer">{t.liveLabel} ↗</a><a class="project-action" href={sourceUrl} target="_blank" rel="noreferrer">{t.sourceLabel} ↗</a></div></article>)}
+          {t.projects.map(([title, description, tags]) => <article class="card"><div><h4>{projectUrls[title] ? <a href={projectUrls[title]} target="_blank" rel="noreferrer">{title}</a> : title}</h4><p>{description}</p></div><div class="tags">{tags}</div></article>)}
         </div></div>
         <div class="exp-group"><h3>{t.workedLabel}</h3><div class="timeline">
           {t.roles.map(([years, title, company, summary, details]) => <article class="role"><div class="year">{years}</div><div><h4>{title}</h4><div class="company">{employerUrls[company] ? <a href={employerUrls[company]} target="_blank" rel="noreferrer">{company}</a> : company}</div><p>{summary}</p><details><summary>{t.moreDetails}</summary><ul>{details.map((detail) => <li>{detail}</li>)}</ul></details></div></article>)}
+        </div></div>
+        <div class="exp-group"><h3>{t.publishedLabel}</h3><div class="project-list">
+          {t.publicProjects.map(([title, description, sourceUrl, liveUrl]) => <article class="project-row"><div><h4><a href={liveUrl} target="_blank" rel="noreferrer">{title}</a></h4><p>{description}</p></div><div class="project-actions"><a class="project-action" href={liveUrl} target="_blank" rel="noreferrer">{t.liveLabel} ↗</a><a class="project-action" href={sourceUrl} target="_blank" rel="noreferrer">{t.sourceLabel} ↗</a></div></article>)}
         </div></div>
       </div></div></section>
 
