@@ -1,21 +1,28 @@
 ---
 import {
   siAndroid,
+  siApache,
   siApple,
+  siArduino,
   siBootstrap,
   siBraintree,
   siClaude,
+  siClaudecode,
   siCpanel,
   siCplusplus,
   siCss,
+  siDart,
   siDigitalocean,
   siDjango,
   siDocker,
   siDotnet,
+  siFfmpeg,
+  siFlask,
+  siFlutter,
   siGit,
   siGithubactions,
+  siGnubash,
   siGodaddy,
-  siGoogle,
   siGoogleanalytics,
   siGooglegemini,
   siGooglemaps,
@@ -30,11 +37,15 @@ import {
   siMinio,
   siMysql,
   siNextdotjs,
+  siNginx,
+  siNodedotjs,
   siNumpy,
   siPandas,
   siPhp,
   siPostgresql,
+  siPytest,
   siPython,
+  siRaspberrypi,
   siReact,
   siRedhatopenshift,
   siRedis,
@@ -49,6 +60,7 @@ import {
   siUnity,
   siUv,
   siVite,
+  siVitest,
   siWebgl
 } from 'simple-icons/icons';
 import { vendorIcons as v } from '../vendor-icons';
@@ -63,22 +75,27 @@ const copy = {
   en: {
     description: 'Ezequiel Wajs — software engineer based in Buenos Aires.',
     title: 'Ezequiel Wajs — Software Engineer', navLabel: 'Main navigation', homeLabel: 'Home',
-    nav: ['About', 'Work', 'Projects', 'Experience', 'Contact'], themeLight: 'Switch to light mode', themeDark: 'Switch to dark mode', languageLabel: 'Ver sitio en español',
+    nav: ['About', 'Experience', 'Toolkit', 'Education', 'Contact'], themeLight: 'Switch to light mode', themeDark: 'Switch to dark mode', languageLabel: 'Ver sitio en español',
     location: 'Buenos Aires, Argentina', hero: ['Software engineer'],
     heroCopy: 'I work across software development, architecture and IT, and I also have experience leading technical teams.',
     aboutLabel: 'About', aboutTitle: 'I like understanding problems and finding practical ways to solve them.',
     about: ["I'm a software engineer based in Buenos Aires. My work usually involves understanding what is needed, deciding on a technical approach and implementing it.", 'I have worked on web applications, cloud infrastructure, data systems, automation, augmented reality and 3D. Before moving into software full-time, I studied Electronic Engineering and taught Physics and Mathematics.', 'I prefer straightforward solutions, clear communication and tools that fit the problem.'],
-    workLabel: 'Selected work', workTitle: 'Some of my work.', workLede: 'A selection of systems and projects I have worked on over the years.', projectLabel: 'PROJECT',
-    publicProjectsLabel: 'Projects', publicProjectsTitle: 'Public projects.', publicProjectsLede: 'A few interactive projects published on GitHub Pages, with source code available on GitHub.', sourceLabel: 'GitHub', liveLabel: 'Live',
+    projectLabel: 'PROJECT', builtLabel: "What I've built", publishedLabel: "What I've published", workedLabel: "Where I've worked",
+    sourceLabel: 'GitHub', liveLabel: 'Live',
     experienceLabel: 'Experience', experienceTitle: 'Work across software, data and IT.', moreDetails: 'More details',
-    toolkitLabel: 'Toolkit', toolkitTitle: 'Tools I work with.', toolkitLede: 'I try to use simple, reliable tools that make sense for the job.',
+    toolkitLabel: 'Toolkit', toolkitTitle: 'Tools I work with.', toolkitPickerLabel: 'Choose a toolkit category', toolkitLede: 'I try to use simple, reliable tools that make sense for the job.',
     skillTitles: {
-      os: 'Operating systems', languages: 'Languages', frameworks: 'Web Development Frameworks',
-      databases: 'Databases',
-      development: 'Development', cloud: 'Cloud infrastructure', platforms: 'Other platforms & tools',
-      others: 'Others', ai: 'AI', payments: 'Payments', monitoring: 'Monitoring & alerts',
-      reporting: 'Reporting & analytics',
-      spatial: '3D & Augmented Reality', data: 'ETL, Automation & Web Scraping'
+      // Tabs
+      languages: 'OS, Languages & Frameworks', cloud: 'Cloud & Infrastructure',
+      tooling: 'Tooling & Platforms', data: 'Data & Analytics', spatial: '3D, AR & AI',
+      // Subgroups within a tab
+      langs: 'Languages', frameworks: 'Frameworks',
+      otherPlatforms: 'Other platforms',
+      payments: 'Payments', monitoring: 'Monitoring & alerts',
+      development: 'Development', aiDev: 'AI-assisted development', os: 'Operating systems',
+      hardware: 'Hardware & IoT',
+      databases: 'Databases', etl: 'ETL, automation & scraping', reporting: 'Reporting & BI',
+      ar: '3D & augmented reality', media: 'Image & video processing', ai: 'AI Platforms'
     },
     educationLabel: 'Education', educationTitle: 'Education and training.',
     education: [['Electronic Engineer — Universidad Tecnológica Nacional', 'Final project: AgroType, a low-cost automated plant phenotyping system built with Raspberry Pi, Python and a remote multi-user web platform.'], ['Physics Olympiads', 'Bronze Medal — Ibero-American Physics Olympiad · First Prize — Argentine Physics Olympiad'], ['Continuous learning', 'Coursework in Computer Science, Artificial Intelligence, Data Science, networking and software engineering.']],
@@ -106,22 +123,27 @@ const copy = {
   es: {
     description: 'Ezequiel Wajs — ingeniero de software en Buenos Aires.',
     title: 'Ezequiel Wajs — Ingeniero de software', navLabel: 'Navegación principal', homeLabel: 'Inicio',
-    nav: ['Acerca de mí', 'Trabajo', 'Proyectos', 'Experiencia', 'Contacto'], themeLight: 'Cambiar al modo claro', themeDark: 'Cambiar al modo oscuro', languageLabel: 'View site in English',
+    nav: ['Acerca de mí', 'Experiencia', 'Herramientas', 'Educación', 'Contacto'], themeLight: 'Cambiar al modo claro', themeDark: 'Cambiar al modo oscuro', languageLabel: 'View site in English',
     location: 'Buenos Aires, Argentina', hero: ['Ingeniero de software'],
     heroCopy: 'Trabajo en desarrollo de software, arquitectura e IT, y también tengo experiencia coordinando equipos técnicos.',
     aboutLabel: 'Acerca de mí', aboutTitle: 'Me gusta entender los problemas y buscar formas prácticas de resolverlos.',
     about: ['Soy ingeniero de software y vivo en Buenos Aires. Mi trabajo suele incluir entender qué hace falta, decidir un enfoque técnico e implementarlo.', 'Trabajé con aplicaciones web, infraestructura en la nube, sistemas de datos, automatización, realidad aumentada y 3D. Antes de dedicarme de lleno al software, estudié Ingeniería Electrónica y enseñé Física y Matemática.', 'Prefiero las soluciones simples, la comunicación clara y las herramientas adecuadas para cada problema.'],
-    workLabel: 'Proyectos seleccionados', workTitle: 'Algunos de mis trabajos.', workLede: 'Una selección de sistemas y proyectos en los que trabajé a lo largo de los años.', projectLabel: 'PROYECTO',
-    publicProjectsLabel: 'Proyectos', publicProjectsTitle: 'Proyectos públicos.', publicProjectsLede: 'Algunos proyectos interactivos publicados en GitHub Pages, con código fuente en GitHub.', sourceLabel: 'GitHub', liveLabel: 'Sitio',
+    projectLabel: 'PROYECTO', builtLabel: 'Lo que construí', publishedLabel: 'Lo que publiqué', workedLabel: 'Dónde trabajé',
+    sourceLabel: 'GitHub', liveLabel: 'Sitio',
     experienceLabel: 'Experiencia', experienceTitle: 'Trabajo en software, datos e IT.', moreDetails: 'Más detalles',
-    toolkitLabel: 'Herramientas', toolkitTitle: 'Herramientas con las que trabajo.', toolkitLede: 'Trato de usar herramientas simples y confiables que tengan sentido para cada trabajo.',
+    toolkitLabel: 'Herramientas', toolkitTitle: 'Herramientas con las que trabajo.', toolkitPickerLabel: 'Elegí una categoría de herramientas', toolkitLede: 'Trato de usar herramientas simples y confiables que tengan sentido para cada trabajo.',
     skillTitles: {
-      os: 'Sistemas operativos', languages: 'Lenguajes', frameworks: 'Frameworks de Desarrollo Web',
-      databases: 'Bases de datos',
-      development: 'Desarrollo', cloud: 'Infraestructura en la nube', platforms: 'Otras plataformas y herramientas',
-      others: 'Otros', ai: 'IA', payments: 'Pagos', monitoring: 'Monitoreo y alertas',
-      reporting: 'Reportes y analítica',
-      spatial: '3D y Realidad Aumentada', data: 'ETL, Automatización y Web Scraping'
+      // Tabs
+      languages: 'SO, Lenguajes y Frameworks', cloud: 'Cloud e Infraestructura',
+      tooling: 'Herramientas y Plataformas', data: 'Datos y Analítica', spatial: '3D, RA e IA',
+      // Subgroups within a tab
+      langs: 'Lenguajes', frameworks: 'Frameworks',
+      otherPlatforms: 'Otras plataformas',
+      payments: 'Pagos', monitoring: 'Monitoreo y alertas',
+      development: 'Desarrollo', aiDev: 'Desarrollo asistido por IA', os: 'Sistemas operativos',
+      hardware: 'Hardware e IoT',
+      databases: 'Bases de datos', etl: 'ETL, automatización y scraping', reporting: 'Reportes y BI',
+      ar: '3D y realidad aumentada', media: 'Procesamiento de imagen y video', ai: 'Plataformas de IA'
     },
     educationLabel: 'Educación', educationTitle: 'Educación y formación.',
     education: [['Ingeniero Electrónico — Universidad Tecnológica Nacional', 'Proyecto final: AgroType, un sistema automatizado y de bajo costo para fenotipado de plantas, construido con Raspberry Pi, Python y una plataforma web remota multiusuario.'], ['Olimpíadas de Física', 'Medalla de Bronce — Olimpíada Iberoamericana de Física · Primer Premio — Olimpíada Argentina de Física'], ['Aprendizaje continuo', 'Cursos de Ciencias de la Computación, Inteligencia Artificial, Ciencia de Datos, redes e ingeniería de software.']],
@@ -153,7 +175,7 @@ const languageHref = locale === 'en' ? `${import.meta.env.BASE_URL}es/` : import
 const alternateLocale = locale === 'en' ? 'es' : 'en';
 const canonicalUrl = new URL(locale === 'en' ? '' : 'es/', Astro.site);
 const alternateUrl = new URL(locale === 'en' ? 'es/' : '', Astro.site);
-const navTargets = ['about', 'work', 'projects', 'experience', 'contact'];
+const navTargets = ['about', 'experience', 'skills', 'education', 'contact'];
 const projectUrls: Record<string, string> = {
   ArtPlacer: 'https://artplacer.com',
   'explor.ar': 'https://explor.ar'
@@ -166,6 +188,10 @@ const employerUrls: Record<string, string> = {
   'Escuela ORT': 'https://ort.edu.ar/'
 };
 const genericIcons = {
+  api: {
+    title: 'API',
+    path: 'M7 5a3 3 0 1 1-2.83 4H4a3 3 0 0 1 0-6h.17A3 3 0 0 1 7 5Zm13 4a3 3 0 0 1-.17-6H20a3 3 0 1 1-2.83 4H6.83a3.04 3.04 0 0 1 0-4h10.34A3 3 0 0 1 20 9ZM7 19a3 3 0 1 1-2.83-4H17.17a3 3 0 1 1 0 2H6.83A3 3 0 0 1 7 19Z'
+  },
   code: {
     title: 'Code',
     path: 'M8.7 16.3 4.4 12l4.3-4.3L7.3 6.3 1.6 12l5.7 5.7 1.4-1.4Zm6.6 0 4.3-4.3-4.3-4.3 1.4-1.4 5.7 5.7-5.7 5.7-1.4-1.4ZM14 4.4 11.8 4 10 19.6l2.2.4L14 4.4Z'
@@ -174,106 +200,94 @@ const genericIcons = {
     title: 'Database',
     path: 'M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4Zm0 2c3.87 0 6 1.5 6 2s-2.13 2-6 2-6-1.5-6-2 2.13-2 6-2Zm0 14c-3.87 0-6-1.5-6-2v-2.2C7.47 15.54 9.62 16 12 16s4.53-.46 6-1.2V17c0 .5-2.13 2-6 2Zm0-5c-3.87 0-6-1.5-6-2V9.8C7.47 10.54 9.62 11 12 11s4.53-.46 6-1.2V12c0 .5-2.13 2-6 2Z'
   },
-  windows: {
-    title: 'Windows',
-    path: 'M3 5.5 10.5 4.5v7H3v-6ZM11.5 4.35 21 3v8.5h-9.5v-7.15ZM3 12.5h7.5v7L3 18.5v-6ZM11.5 12.5H21V21l-9.5-1.35V12.5Z'
+  image: {
+    title: 'Image',
+    path: 'M3 5H21V19H3ZM5 7V17H19V7H5ZM8.5 8.5A1.5 1.5 0 1 0 8.49 8.5ZM6 16L18 16L12 9Z'
+  },
+  layers: {
+    title: 'Components',
+    path: 'M12 1.5L22 7L12 12.5L2 7ZM2 10.5L12 15.5L22 10.5L22 12.5L12 17.5L2 12.5ZM2 15L12 20L22 15L22 17L12 22L2 17Z'
+  },
+  logs: {
+    title: 'Logs',
+    path: 'M4 2H14L20 8V22H4ZM7 10V12H17V10H7ZM7 14V16H17V14H7ZM7 18V20H14V18H7Z'
+  },
+  queue: {
+    title: 'Queue',
+    path: 'M4 5a2 2 0 0 1 2-2h12a2 2 0 1 1 0 4H6a2 2 0 0 1-2-2Zm0 7a2 2 0 0 1 2-2h10.17l-1.58-1.59L16 7l4 4-4 4-1.41-1.41L16.17 12H6a2 2 0 0 1-2-2Zm0 7a2 2 0 0 1 2-2h12a2 2 0 1 1 0 4H6a2 2 0 0 1-2-2Z'
+  },
+  scan: {
+    title: 'Text recognition',
+    path: 'M3 3H10V5H5V10H3ZM14 3H21V10H19V5H14ZM3 14H5V19H10V21H3ZM19 14H21V21H14V19H19ZM7 9H17V11H7ZM7 13H17V15H7Z'
+  },
+  test: {
+    title: 'Tests',
+    path: 'M9 2H15V4H14V9L20 20H4L10 9V4H9Z'
   },
   shield: {
     title: 'Shield',
     path: 'M12 2L21 6V12C21 17 17 20.6 12 22C7 20.6 3 17 3 12V6Z'
+  },
+  windows: {
+    title: 'Windows',
+    path: 'M3 5.5 10.5 4.5v7H3v-6ZM11.5 4.35 21 3v8.5h-9.5v-7.15ZM3 12.5h7.5v7L3 18.5v-6ZM11.5 12.5H21V21l-9.5-1.35V12.5Z'
   }
 };
 const g = genericIcons;
+// Category shown when the page loads; matches a `key` in toolkitGroups below.
+const defaultToolkitTab = 'languages';
 const toolkitGroups = [
   {
-    title: t.skillTitles.os,
+    key: 'languages',
+    title: t.skillTitles.languages,
     subgroups: [
       {
-        title: null,
+        title: t.skillTitles.os,
         tools: [
           { label: 'Linux', icon: siLinux },
           { label: 'macOS', icon: siApple },
           { label: 'Windows', icon: g.windows }
         ]
-      }
-    ]
-  },
-  {
-    title: t.skillTitles.languages,
-    subgroups: [
+      },
       {
-        title: null,
+        title: t.skillTitles.langs,
         tools: [
           { label: 'Python', icon: siPython },
           { label: 'JavaScript', icon: siJavascript },
           { label: 'SQL', icon: g.database },
-          { label: 'Terraform', icon: siTerraform },
           { label: 'HTML', icon: siHtml5 },
           { label: 'CSS', icon: siCss },
           { label: 'PHP', icon: siPhp },
           { label: 'C/C++', icon: siCplusplus },
           { label: 'Assembler', icon: g.code },
+          { label: 'Bash', icon: siGnubash },
           { label: 'C#', icon: siDotnet },
           { label: 'LaTeX', icon: siLatex },
           { label: 'Matlab', icon: g.code },
-          { label: 'Ruby', icon: siRuby }
+          { label: 'Ruby', icon: siRuby },
+          { label: 'Dart', icon: siDart }
         ]
-      }
-    ]
-  },
-  {
-    title: t.skillTitles.frameworks,
-    subgroups: [
+      },
       {
-        title: null,
+        title: t.skillTitles.frameworks,
         tools: [
           { label: 'Django', icon: siDjango },
+          { label: 'Flask', icon: siFlask },
           { label: 'HTMX', icon: siHtmx },
           { label: 'React', icon: siReact },
           { label: 'Bootstrap', icon: siBootstrap },
           { label: 'Tailwind CSS', icon: siTailwindcss },
-          { label: 'Flowbite', icon: null },
+          { label: 'Flowbite', icon: g.layers },
           { label: 'Next.js', icon: siNextdotjs },
           { label: 'Laravel', icon: siLaravel },
-          { label: 'Rails', icon: siRubyonrails }
+          { label: 'Rails', icon: siRubyonrails },
+          { label: 'Flutter', icon: siFlutter }
         ]
       }
     ]
   },
   {
-    title: t.skillTitles.databases,
-    subgroups: [
-      {
-        title: null,
-        tools: [
-          { label: 'PostgreSQL', icon: siPostgresql },
-          { label: 'MySQL', icon: siMysql },
-          { label: 'MS SQL', icon: g.database },
-          { label: 'Redis', icon: siRedis }
-        ]
-      }
-    ]
-  },
-  {
-    title: t.skillTitles.development,
-    subgroups: [
-      {
-        title: null,
-        tools: [
-          { label: 'Git', icon: siGit },
-          { label: 'Docker', icon: siDocker },
-          { label: 'GitHub Actions', icon: siGithubactions },
-          { label: 'Vite', icon: siVite },
-          { label: 'uv', icon: siUv },
-          { label: 'ElasticMQ', icon: null },
-          { label: 'MinIO', icon: siMinio },
-          { label: 'AWS SDK', icon: v.aws },
-          { label: 'Google SDK', icon: siGoogle }
-        ]
-      }
-    ]
-  },
-  {
+    key: 'cloud',
     title: t.skillTitles.cloud,
     subgroups: [
       {
@@ -306,7 +320,7 @@ const toolkitGroups = [
         ]
       },
       {
-        title: t.skillTitles.others,
+        title: t.skillTitles.otherPlatforms,
         tools: [
           { label: 'Heroku', icon: v.heroku },
           { label: 'DigitalOcean', icon: siDigitalocean },
@@ -318,48 +332,33 @@ const toolkitGroups = [
     ]
   },
   {
-    title: t.skillTitles.spatial,
+    key: 'tooling',
+    title: t.skillTitles.tooling,
     subgroups: [
       {
-        title: null,
+        title: t.skillTitles.development,
         tools: [
-          { label: 'three.js', icon: siThreedotjs },
-          { label: 'model-viewer', icon: g.code },
-          { label: 'Unity', icon: siUnity },
-          { label: 'C#', icon: siDotnet },
-          { label: 'WebGL', icon: siWebgl },
-          { label: 'ARKit', icon: siApple },
-          { label: 'ARCore', icon: siAndroid },
-          { label: 'AR Foundation', icon: siUnity }
+          { label: 'Git', icon: siGit },
+          { label: 'Docker', icon: siDocker },
+          { label: 'Terraform', icon: siTerraform },
+          { label: 'nginx', icon: siNginx },
+          { label: 'Apache', icon: siApache },
+          { label: 'GitHub Actions', icon: siGithubactions },
+          { label: 'Node.js', icon: siNodedotjs },
+          { label: 'Vite', icon: siVite },
+          { label: 'uv', icon: siUv },
+          { label: 'ElasticMQ', icon: g.queue },
+          { label: 'MinIO', icon: siMinio },
+          { label: 'pytest', icon: siPytest },
+          { label: 'unittest', icon: g.test },
+          { label: 'Vitest', icon: siVitest }
         ]
-      }
-    ]
-  },
-  {
-    title: t.skillTitles.data,
-    subgroups: [
+      },
       {
-        title: null,
+        title: t.skillTitles.hardware,
         tools: [
-          { label: 'pandas', icon: siPandas },
-          { label: 'NumPy', icon: siNumpy },
-          { label: 'requests', icon: null },
-          { label: 'Beautiful Soup', icon: null },
-          { label: 'Playwright', icon: v.playwright },
-          { label: 'Selenium', icon: siSelenium }
-        ]
-      }
-    ]
-  },
-  {
-    title: t.skillTitles.platforms,
-    subgroups: [
-      {
-        title: t.skillTitles.ai,
-        tools: [
-          { label: 'OpenAI', icon: v.openai },
-          { label: 'Claude', icon: siClaude },
-          { label: 'Replicate', icon: siReplicate }
+          { label: 'Raspberry Pi', icon: siRaspberrypi },
+          { label: 'Arduino', icon: siArduino }
         ]
       },
       {
@@ -373,7 +372,33 @@ const toolkitGroups = [
         title: t.skillTitles.monitoring,
         tools: [
           { label: 'Sentry', icon: siSentry },
-          { label: 'Papertrail', icon: null }
+          { label: 'Papertrail', icon: g.logs }
+        ]
+      }
+    ]
+  },
+  {
+    key: 'data',
+    title: t.skillTitles.data,
+    subgroups: [
+      {
+        title: t.skillTitles.databases,
+        tools: [
+          { label: 'PostgreSQL', icon: siPostgresql },
+          { label: 'MySQL', icon: siMysql },
+          { label: 'MS SQL', icon: g.database },
+          { label: 'Redis', icon: siRedis }
+        ]
+      },
+      {
+        title: t.skillTitles.etl,
+        tools: [
+          { label: 'pandas', icon: siPandas },
+          { label: 'NumPy', icon: siNumpy },
+          { label: 'requests', icon: g.api },
+          { label: 'Beautiful Soup', icon: g.code },
+          { label: 'Playwright', icon: v.playwright },
+          { label: 'Selenium', icon: siSelenium }
         ]
       },
       {
@@ -384,6 +409,51 @@ const toolkitGroups = [
           { label: 'Power BI', icon: v.powerBi }
         ]
       }
+    ]
+  },
+  {
+    key: 'spatial',
+    title: t.skillTitles.spatial,
+    subgroups: [
+      {
+        title: t.skillTitles.ar,
+        tools: [
+          { label: 'three.js', icon: siThreedotjs },
+          { label: 'model-viewer', icon: g.code },
+          { label: 'Unity', icon: siUnity },
+          { label: 'WebGL', icon: siWebgl },
+          { label: 'ARKit', icon: siApple },
+          { label: 'ARCore', icon: siAndroid },
+          { label: 'AR Foundation', icon: siUnity }
+        ]
+      },
+      {
+        title: t.skillTitles.media,
+        tools: [
+          { label: 'Fabric.js', icon: g.code },
+          { label: 'Canvas API', icon: g.code },
+          { label: 'PIL', icon: g.image },
+          { label: 'FFmpeg', icon: siFfmpeg },
+          { label: 'Vidstack', icon: g.code },
+          { label: 'Tesseract OCR', icon: g.scan }
+        ]
+      },
+      {
+        title: t.skillTitles.ai,
+        tools: [
+          { label: 'OpenAI', icon: v.openai },
+          { label: 'Claude', icon: siClaude },
+          { label: 'Gemini', icon: siGooglegemini },
+          { label: 'Replicate', icon: siReplicate }
+        ]
+      },
+      {
+        title: t.skillTitles.aiDev,
+        tools: [
+          { label: 'Claude Code', icon: siClaudecode },
+          { label: 'Codex', icon: v.openai }
+        ]
+      },
     ]
   }
 ];
@@ -450,24 +520,30 @@ const toolkitGroups = [
 
       <section class="section" id="about"><div class="container section-grid"><div class="section-label">{t.aboutLabel}</div><div class="about-copy"><h2>{t.aboutTitle}</h2>{t.about.map((p, i) => <p class:list={{ lede: i === 0 }}>{p}</p>)}</div></div></section>
 
-      <section class="section" id="work"><div class="container"><div class="section-label">{t.workLabel}</div><h2>{t.workTitle}</h2><p class="lede">{t.workLede}</p><div class="work-grid">
-        {t.projects.map(([title, description, tags]) => <article class="card"><div><div class="meta">{t.projectLabel}</div><h3>{projectUrls[title] ? <a href={projectUrls[title]} target="_blank" rel="noreferrer">{title}</a> : title}</h3><p>{description}</p></div><div class="tags">{tags}</div></article>)}
+      <section class="section" id="experience"><div class="container section-grid"><div class="section-label">{t.experienceLabel}</div><div><h2>{t.experienceTitle}</h2></div><div class="exp-groups">
+        <div class="exp-group"><h3>{t.builtLabel}</h3><div class="work-grid">
+          {t.projects.map(([title, description, tags]) => <article class="card"><div><div class="meta">{t.projectLabel}</div><h4>{projectUrls[title] ? <a href={projectUrls[title]} target="_blank" rel="noreferrer">{title}</a> : title}</h4><p>{description}</p></div><div class="tags">{tags}</div></article>)}
+        </div></div>
+        <div class="exp-group"><h3>{t.publishedLabel}</h3><div class="project-list">
+          {t.publicProjects.map(([title, description, sourceUrl, liveUrl]) => <article class="project-row"><div><h4><a href={liveUrl} target="_blank" rel="noreferrer">{title}</a></h4><p>{description}</p></div><div class="project-actions"><a class="project-action" href={liveUrl} target="_blank" rel="noreferrer">{t.liveLabel} ↗</a><a class="project-action" href={sourceUrl} target="_blank" rel="noreferrer">{t.sourceLabel} ↗</a></div></article>)}
+        </div></div>
+        <div class="exp-group"><h3>{t.workedLabel}</h3><div class="timeline">
+          {t.roles.map(([years, title, company, summary, details]) => <article class="role"><div class="year">{years}</div><div><h4>{title}</h4><div class="company">{employerUrls[company] ? <a href={employerUrls[company]} target="_blank" rel="noreferrer">{company}</a> : company}</div><p>{summary}</p><details><summary>{t.moreDetails}</summary><ul>{details.map((detail) => <li>{detail}</li>)}</ul></details></div></article>)}
+        </div></div>
       </div></div></section>
 
-      <section class="section" id="projects"><div class="container section-grid"><div class="section-label">{t.publicProjectsLabel}</div><div><h2>{t.publicProjectsTitle}</h2><p class="lede">{t.publicProjectsLede}</p><div class="project-list">
-        {t.publicProjects.map(([title, description, sourceUrl, liveUrl]) => <article class="project-row"><div><h3><a href={liveUrl} target="_blank" rel="noreferrer">{title}</a></h3><p>{description}</p></div><div class="project-actions"><a class="project-action" href={liveUrl} target="_blank" rel="noreferrer">{t.liveLabel} ↗</a><a class="project-action" href={sourceUrl} target="_blank" rel="noreferrer">{t.sourceLabel} ↗</a></div></article>)}
-      </div></div></div></section>
-
-      <section class="section" id="experience"><div class="container section-grid"><div class="section-label">{t.experienceLabel}</div><div><h2>{t.experienceTitle}</h2><div class="timeline">
-        {t.roles.map(([years, title, company, summary, details]) => <article class="role"><div class="year">{years}</div><div><h3>{title}</h3><div class="company">{employerUrls[company] ? <a href={employerUrls[company]} target="_blank" rel="noreferrer">{company}</a> : company}</div><p>{summary}</p><details><summary>{t.moreDetails}</summary><ul>{details.map((detail) => <li>{detail}</li>)}</ul></details></div></article>)}
-      </div></div></div></section>
-
-      <section class="section" id="skills"><div class="container section-grid toolkit-layout"><div class="section-label">{t.toolkitLabel}</div><div><h2>{t.toolkitTitle}</h2><p class="lede">{t.toolkitLede}</p></div><div class="toolkit-groups">
-        {toolkitGroups.map(({ title, subgroups }) => <div class="toolkit-group"><h3>{title}</h3><div class="toolkit-subgroups">
-          {subgroups.map(({ title: subtitle, tools }) => <div class="toolkit-subgroup">{subtitle && <h4>{subtitle}</h4>}<div class="tool-badges">
-            {tools.map(({ label, icon }) => <span class="tool-badge">{icon && <svg class:list={['tool-icon', { 'tool-icon-line': 'viewBox' in icon }]} aria-hidden="true" viewBox={'viewBox' in icon ? icon.viewBox : '0 0 24 24'} focusable="false"><path fill-rule={'fillRule' in icon ? icon.fillRule : undefined} d={icon.path}></path></svg>}<span>{label}</span></span>)}
-          </div></div>)}
-        </div></div>)}
+      <section class="section" id="skills"><div class="container section-grid"><div class="section-label">{t.toolkitLabel}</div><div><h2>{t.toolkitTitle}</h2><p class="lede">{t.toolkitLede}</p></div><div class="toolkit">
+        <fieldset class="toolkit-tabs">
+          <legend class="visually-hidden">{t.toolkitPickerLabel}</legend>
+          {toolkitGroups.map(({ key, title }) => <><input class="toolkit-radio visually-hidden" type="radio" name="toolkit" id={`tk-${key}`} checked={key === defaultToolkitTab} /><label for={`tk-${key}`}>{title}</label></>)}
+        </fieldset>
+        <div class="toolkit-panels">
+          {toolkitGroups.map(({ key, subgroups }) => <div class="toolkit-panel" id={`tp-${key}`}>
+            {subgroups.map(({ title: subtitle, tools }) => <div class="toolkit-subgroup">{subtitle && <h3>{subtitle}</h3>}<div class="tool-badges">
+              {tools.map(({ label, icon }) => <span class="tool-badge">{icon && <svg class:list={['tool-icon', { 'tool-icon-line': 'viewBox' in icon }]} aria-hidden="true" viewBox={'viewBox' in icon ? icon.viewBox : '0 0 24 24'} focusable="false"><path fill-rule={'fillRule' in icon ? icon.fillRule : undefined} d={icon.path}></path></svg>}<span>{label}</span></span>)}
+            </div></div>)}
+          </div>)}
+        </div>
       </div></div></section>
 
       <section class="section" id="education"><div class="container section-grid"><div class="section-label">{t.educationLabel}</div><div><h2>{t.educationTitle}</h2>

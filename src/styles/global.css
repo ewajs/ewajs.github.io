@@ -214,11 +214,19 @@ h1 {
 .about-copy { max-width: 760px; }
 .about-copy p:first-child { margin-top: 0; }
 
+.exp-groups {
+  grid-column: 1 / -1;
+  margin-top: 34px;
+  display: grid;
+  gap: 52px;
+}
+
+.exp-group { display: grid; gap: 18px; }
+
 .work-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  margin-top: 34px;
 }
 
 .card {
@@ -234,12 +242,11 @@ h1 {
 }
 
 .card:hover { transform: translateY(-3px); border-color: var(--accent); }
-.card h3 { margin: 8px 0 10px; font-size: 1.5rem; letter-spacing: -0.025em; }
+.card h4 { margin: 8px 0 10px; font-size: 1.5rem; letter-spacing: -0.025em; }
 .card p { margin: 0; color: var(--muted); }
 .tags { color: var(--accent); font-size: 0.75rem; margin-top: 26px; }
 
 .project-list {
-  margin-top: 34px;
   border-top: 1px solid var(--line);
 }
 
@@ -252,7 +259,7 @@ h1 {
   border-bottom: 1px solid var(--line);
 }
 
-.project-row h3 {
+.project-row h4 {
   margin: 0 0 6px;
   font-size: 1.25rem;
   letter-spacing: -0.025em;
@@ -298,7 +305,7 @@ h1 {
 }
 .role:first-child { border-top: 1px solid var(--line); }
 .year { color: var(--muted); font-size: 0.8rem; padding-top: 5px; }
-.role h3 { margin: 0; font-size: 1.25rem; letter-spacing: -0.025em; }
+.role h4 { margin: 0; font-size: 1.25rem; letter-spacing: -0.025em; }
 .company { margin: 3px 0 10px; color: var(--accent); font-weight: 650; }
 .role p { margin: 0; color: var(--muted); max-width: 760px; }
 
@@ -306,29 +313,74 @@ h1 {
 .role summary { cursor: pointer; color: var(--text); font-weight: 650; }
 .role ul { color: var(--muted); padding-left: 20px; }
 
-.toolkit-groups {
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.toolkit {
   grid-column: 1 / -1;
   margin-top: 34px;
+  padding-top: 28px;
   border-top: 1px solid var(--line);
-}
-
-.toolkit-group {
   display: grid;
-  grid-template-columns: minmax(160px, 0.28fr) minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: minmax(190px, 0.28fr) minmax(0, 1fr);
+  gap: 40px;
   align-items: start;
-  padding: 28px 0;
-  border-bottom: 1px solid var(--line);
 }
 
-.toolkit-group h3 {
-  margin: 4px 0 0;
-  font-size: 1rem;
+/* The radios stay focusable (never display:none) so the tabs work from the keyboard. */
+.toolkit-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.toolkit-tabs label {
+  display: block;
+  padding: 8px 0 8px 14px;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 650;
   line-height: 1.35;
   letter-spacing: -0.015em;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease;
 }
 
-.toolkit-subgroups {
+.toolkit-tabs label:hover { color: var(--text); }
+
+.toolkit-radio:checked + label {
+  border-left-color: var(--accent);
+  color: var(--text);
+}
+
+.toolkit-radio:focus-visible + label {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.toolkit-panels { min-width: 0; }
+
+.toolkit-panel { display: none; }
+
+.toolkit:has(#tk-languages:checked) #tp-languages,
+.toolkit:has(#tk-cloud:checked) #tp-cloud,
+.toolkit:has(#tk-tooling:checked) #tp-tooling,
+.toolkit:has(#tk-data:checked) #tp-data,
+.toolkit:has(#tk-spatial:checked) #tp-spatial {
   display: grid;
   gap: 22px;
 }
@@ -338,7 +390,8 @@ h1 {
   gap: 12px;
 }
 
-.toolkit-subgroup h4 {
+.toolkit-subgroup h3,
+.exp-group h3 {
   margin: 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.72rem;
@@ -425,6 +478,14 @@ footer {
   font-size: 0.85rem;
 }
 
+/* Seven nav links only just fit on a laptop; tighten the header before the
+   760px breakpoint hides them, or the longer Spanish labels overflow. */
+@media (max-width: 900px) {
+  .nav-links { gap: 16px; font-size: 0.86rem; }
+  .nav-actions { gap: 16px; }
+  .nav { gap: 16px; }
+}
+
 @media (max-width: 760px) {
   .container { width: min(calc(100% - 28px), var(--max)); }
   .nav-links { display: none; }
@@ -437,7 +498,25 @@ footer {
   .project-row { grid-template-columns: 1fr; gap: 14px; }
   .project-actions { justify-content: flex-start; }
   .role { grid-template-columns: 1fr; gap: 8px; }
-  .toolkit-group { grid-template-columns: 1fr; gap: 14px; }
-  .toolkit-group h3 { margin-top: 0; }
+  .toolkit { grid-template-columns: 1fr; gap: 22px; }
+  .toolkit-tabs {
+    flex-direction: row;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toolkit-tabs::-webkit-scrollbar { display: none; }
+  .toolkit-tabs label {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  .toolkit-radio:checked + label {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
   .year { padding-top: 0; }
 }
