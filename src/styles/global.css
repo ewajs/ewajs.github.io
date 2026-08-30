@@ -154,6 +154,15 @@ h1 {
   font-weight: 780;
 }
 
+.hero-subtitle {
+  margin: -12px 0 18px;
+  color: var(--accent);
+  font-size: clamp(1.35rem, 3vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
 .hero-copy {
   max-width: 760px;
   margin: 0;
@@ -310,7 +319,24 @@ h1 {
 .role p { margin: 0; color: var(--muted); max-width: 760px; }
 
 .role details { margin-top: 12px; }
-.role summary { cursor: pointer; color: var(--text); font-weight: 650; }
+.role summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 650;
+  list-style: none;
+}
+/* Drop the native disclosure triangle in both engines; the chevron replaces it. */
+.role summary::-webkit-details-marker { display: none; }
+.summary-chevron {
+  flex: 0 0 auto;
+  color: var(--muted);
+  transition: transform .18s ease, color .18s ease;
+}
+.role summary:hover .summary-chevron { color: var(--accent); }
+.role details[open] .summary-chevron { transform: rotate(180deg); }
 .role ul { color: var(--muted); padding-left: 20px; }
 
 .visually-hidden {
