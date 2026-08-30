@@ -99,12 +99,16 @@ const copy = {
     },
     educationLabel: 'Education', educationTitle: 'Education and training.',
     education: [
-      ['Electronic Engineer', 'Universidad Tecnológica Nacional', '2011 — 2018', 'Final project: AgroType, a low-cost automated plant phenotyping system built with Raspberry Pi, Python and a remote multi-user web platform.'],
-      ['Physics Olympiads', 'Argentine & Ibero-American Physics Olympiads', '2006 — 2008', 'Bronze Medal — Ibero-American Physics Olympiad · First Prize — Argentine Physics Olympiad'],
-      ['Continuous learning', 'Online courses and certifications', '2018 — now', 'Coursework in Computer Science, Artificial Intelligence, Data Science, networking and software engineering.']
+      ['Electronics Engineer', 'Universidad Tecnológica Nacional', '2009 — 2020', 'Final project: AgroType, a low-cost automated plant phenotyping system built with Raspberry Pi, Python and a remote multi-user web platform.'],
+      ['Continuous learning', 'Online courses and certifications', '2009 — now', 'Coursework in Computer Science, Artificial Intelligence, Data Science, networking and software engineering.'],
+      ['High School Diploma', 'Escuela Técnica ORT', '2003 — 2008', ''],
+      ['Physics Olympiads', 'Argentine & Ibero-American Physics Olympiads', '2006 — 2007', 'Bronze Medal — Ibero-American Physics Olympiad · First Prize — Argentine Physics Olympiad'],
     ],
+    coursesButton: 'See details', coursesTitle: 'Courses and certifications', coursesClose: 'Close',
+    courseModes: { mooc: 'MOOC', online: 'Online course', track: 'Course track', inperson: 'In-person course', virtual: 'Virtual course' },
+    courseUnits: { hours: 'h', courses: 'courses', year: '1 year', complete: '100% complete', grade: 'Final grade' },
     resumeLabel: 'Resume', resumeFile: '/resume-en.pdf',
-    contactLabel: 'Contact', contactTitle: 'Want to get in touch?', contactLede: 'You can find me on LinkedIn if you would like to talk about software, IT or potential roles.', contactLink: 'LinkedIn', builtWith: 'Made with Astro.',
+    contactLabel: 'Contact', contactTitle: 'Want to get in touch?', contactLede: 'You can find me on LinkedIn if you would like to talk about software, IT or potential roles.', contactLink: 'LinkedIn',
     projects: [
       ['WNS Operations Platform', 'An internal platform used to manage client information, documents, workflows and operational automation.', 'DJANGO · POSTGRESQL · AWS · AUTOMATION'],
       ['ArtPlacer', 'Web applications, APIs, mobile augmented reality and browser-based 3D exhibitions for galleries, artists and collectors.', 'WEB · UNITY · AR · 3D · SOFTWARE ENGINEERING'],
@@ -153,12 +157,15 @@ const copy = {
     educationLabel: 'Cuándo aprendí', educationTitle: 'Educación y formación',
     education: [
       ['Ingeniero Electrónico', 'Universidad Tecnológica Nacional', '2009 — 2020', 'Proyecto final: AgroType, un sistema automatizado y de bajo costo para fenotipado de plantas, con Raspberry Pi, Python y una plataforma web remota multiusuario.'],
+      ['Aprendizaje continuo', 'Cursos y certificaciones online', '2009 — hoy', 'Cursos de Ciencias de la Computación, Inteligencia Artificial, Ciencia de Datos, redes e ingeniería de software.'],
       ['Bachiller Técnico con Orientación en Electrónica', 'Escuela Técnica ORT', '2003 — 2008', ''],
-      ['Olimpíadas de Física', 'Olimpíada Argentina e Iberoamericana de Física', '2006 — 2007', 'Primer Premio — Olimpíada Argentina de Física (2006) - Medalla de Bronce — Olimpíada Iberoamericana de Física (2007)'],
-      ['Aprendizaje continuo', 'Cursos y certificaciones online', '2009 — hoy', 'Cursos de Ciencias de la Computación, Inteligencia Artificial, Ciencia de Datos, redes e ingeniería de software.']
+      ['Olimpíadas de Física', 'Olimpíada Argentina e Iberoamericana de Física', '2006 — 2007', 'Primer Premio — Olimpíada Argentina de Física (2006) - Medalla de Bronce — Olimpíada Iberoamericana de Física (2007)']
     ],
+    coursesButton: 'Ver detalles', coursesTitle: 'Cursos y certificaciones', coursesClose: 'Cerrar',
+    courseModes: { mooc: 'MOOC', online: 'Curso online', track: 'Carrera de cursos', inperson: 'Curso presencial', virtual: 'Curso virtual' },
+    courseUnits: { hours: 'h', courses: 'cursos', year: '1 año', complete: '100% completado', grade: 'Nota final' },
     resumeLabel: 'CV', resumeFile: '/cv-es.pdf',
-    contactLabel: 'Contacto', contactTitle: '¿Querés contactarme?', contactLede: 'Podés encontrarme en LinkedIn si querés conversar sobre software, IT o alguna oportunidad laboral.', contactLink: 'LinkedIn', builtWith: 'Hecho con Astro.',
+    contactLabel: 'Dónde encontrarme', contactTitle: 'Ponete en contacto', contactLede: 'Podés encontrarme en LinkedIn si querés conversar sobre software, IT, un proyecto o alguna oportunidad laboral.', contactLink: 'LinkedIn',
     projects: [
       ['Plataforma de WNS & Asociados', 'Soy el Gerente de IT y lidero el desarrollo de una plataforma de gestión, automatización y procesamiento automático de datos fiscales de un estudio contable.', 'TTRABAJO FULL-TIME'],
       ['ArtPlacer', 'Fui el Lead Software Engineer de una SaaS produciendo productos y herramientas web como editores gráficos, exhibiciones virtuales y proyectos de realidad aumentada para artistas y galeristas.', 'TTRABAJO FULL-TIME'],
@@ -182,6 +189,51 @@ const copy = {
 } as const;
 
 const t = copy[locale];
+
+type Course = {
+  title: string; org: string; year: string;
+  mode: keyof typeof t.courseModes;
+  hours?: number; count?: number; year1?: boolean;
+  complete?: boolean; grade?: string;
+  note?: { en: string; es: string };
+};
+
+const courses: Course[] = [
+  { title: "CS50's Introduction to Artificial Intelligence with Python", org: 'Harvard University (via edX)', year: '2023', mode: 'mooc' },
+  { title: 'Complete C# Unity Game Developer 3D', org: 'Udemy', year: '2020', mode: 'mooc' },
+  { title: 'Modern React with Redux', org: 'Udemy', year: '2020 — 2021', mode: 'mooc' },
+  { title: 'Flutter & Dart — The Complete Guide', org: 'Udemy', year: '2020 — 2021', mode: 'mooc' },
+  { title: 'Data Scientist', org: 'DataCamp', year: '2020', mode: 'track', count: 23 },
+  { title: 'Docker', org: 'LearnDocker.online', year: '2019', mode: 'mooc' },
+  { title: 'SAFe 4 Agilist', org: 'Scaled Agile, Inc.', year: '2019', mode: 'inperson' },
+  { title: 'Programa de Ciencia de Datos — Nivel Avanzado', org: 'Universidad Austral', year: '2019', mode: 'inperson' },
+  { title: 'Cisco CCNAx 3.0', org: 'SLS Latam', year: '2018', mode: 'inperson' },
+  { title: 'JavaScript y jQuery intensivo', org: 'IT Master', year: '2017', mode: 'inperson' },
+  { title: 'Simuladores en el Aula de Ciencias', org: 'Universidad de San Andrés', year: '2017', mode: 'virtual' },
+  { title: 'Algorithms Part I', org: 'Princeton University (via Coursera)', year: '2017', mode: 'mooc' },
+  { title: 'Introduction to Computer Science', org: 'Harvard University (via edX)', year: '2015', mode: 'mooc' },
+  { title: 'Introduction to Astronomy', org: 'University of Arizona (via Coursera)', year: '2015', mode: 'mooc' },
+  {
+    title: 'Jewish Holocaust Educators', org: 'Yad Vashem Museum, Israel', year: '2011', mode: 'inperson',
+    note: { en: 'Ten-day program at the International School for Holocaust Studies, Jerusalem.', es: 'Programa de diez días en la Escuela Internacional para el Estudio del Holocausto, Jerusalén.' }
+  },
+  {
+    title: 'Webmaster Profesional', org: 'UTN', year: '2010', mode: 'inperson',
+    note: { en: 'Programming and web design.', es: 'Programación y diseño web.' }
+  },
+  { title: 'Jewish Holocaust Educators', org: 'BAMÁ', year: '2010', mode: 'inperson', year1: true },
+  {
+    title: 'Community Leadership and Supervision', org: 'BAMÁ', year: '2009', mode: 'inperson', year1: true,
+    note: { en: 'Supervision and management of community organizations.', es: 'Supervisión y gestión de organizaciones comunitarias.' }
+  }
+];
+
+const courseMeta = (course: Course) => [
+  t.courseModes[course.mode],
+  course.hours && `${course.hours} ${t.courseUnits.hours}`,
+  course.count && `${course.count} ${t.courseUnits.courses}`,
+  course.year1 && t.courseUnits.year
+].filter(Boolean).join(' · ');
 const languageHref = locale === 'en' ? `${import.meta.env.BASE_URL}es/` : import.meta.env.BASE_URL;
 const alternateLocale = locale === 'en' ? 'es' : 'en';
 const canonicalUrl = new URL(locale === 'en' ? '' : 'es/', Astro.site);
@@ -558,15 +610,45 @@ const toolkitGroups = [
       </div></div></section>
 
       <section class="section" id="education"><div class="container section-grid"><div class="section-label">{t.educationLabel}</div><div><h2>{t.educationTitle}</h2>
-        {t.education.map(([title, where, dates, description], i) => <div class={i === 1 ? 'award-item' : 'education-item'}><h3>{title}</h3><div class="education-where">{where}</div><div class="education-dates">{dates}</div><p>{description}</p></div>)}
+        {t.education.map(([title, where, dates, description], i) => <div class='education-item'><h3>{title}</h3><div class="education-where">{where}</div><div class="education-dates">{dates}</div><p>{description}</p>{i === 1 && <button class="courses-trigger" type="button" data-courses-open>{t.coursesButton}</button>}</div>)}
       </div></div></section>
 
       <section class="section contact" id="contact"><div class="container section-grid"><div class="section-label">{t.contactLabel}</div><div><h2>{t.contactTitle}</h2><p class="lede">{t.contactLede}</p><a class="contact-link" href="https://www.linkedin.com/in/ezequielwajs/" target="_blank" rel="noreferrer">{t.contactLink} ↗</a></div></div></section>
     </main>
 
-    <footer><div class="container">© {new Date().getFullYear()} Ezequiel Wajs · {t.builtWith}</div></footer>
+    <dialog class="courses-dialog" aria-labelledby="courses-dialog-title">
+      <div class="courses-dialog-head">
+        <h2 id="courses-dialog-title">{t.coursesTitle}</h2>
+        <button class="courses-dialog-close" type="button" data-courses-close aria-label={t.coursesClose} title={t.coursesClose}>×</button>
+      </div>
+      <ul class="courses-list">
+        {courses.map((course) => <li class="course">
+          <div class="course-year">{course.year}</div>
+          <div>
+            <h3>{course.title}</h3>
+            <div class="course-org">{course.org}</div>
+            <div class="course-meta">{courseMeta(course)}</div>
+            {course.note && <p class="course-note">{course.note[locale]}</p>}
+            {(course.complete || course.grade) && <p class="course-note">{course.grade ? `${t.courseUnits.grade}: ${course.grade}` : t.courseUnits.complete}</p>}
+          </div>
+        </li>)}
+      </ul>
+    </dialog>
+
+    <footer><div class="container">© {new Date().getFullYear()} Ezequiel Wajs</div></footer>
 
     <script>
+      const coursesDialog = document.querySelector<HTMLDialogElement>('.courses-dialog');
+      if (coursesDialog) {
+        document.querySelector('[data-courses-open]')?.addEventListener('click', () => coursesDialog.showModal());
+        coursesDialog.querySelector('[data-courses-close]')?.addEventListener('click', () => coursesDialog.close());
+        // Clicks that land on the dialog element itself are backdrop clicks: the
+        // content sits in child elements, so anything else stops before here.
+        coursesDialog.addEventListener('click', (event) => {
+          if (event.target === coursesDialog) coursesDialog.close();
+        });
+      }
+
       const root = document.documentElement;
       const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
       const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');

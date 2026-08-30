@@ -466,6 +466,106 @@ h1 {
 .education-item p,
 .award-item p { margin: 0; color: var(--muted); }
 
+.courses-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease;
+}
+.courses-trigger:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.courses-dialog {
+  width: min(720px, calc(100vw - 32px));
+  max-height: min(80vh, 760px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  overflow: hidden;
+}
+.courses-dialog::backdrop {
+  background: rgba(8, 10, 14, 0.62);
+  backdrop-filter: blur(3px);
+}
+.courses-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.courses-dialog-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+.courses-dialog-close {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color .18s ease, border-color .18s ease;
+}
+.courses-dialog-close:hover { color: var(--text); border-color: var(--accent); }
+
+.courses-list {
+  margin: 0;
+  padding: 4px 24px 24px;
+  list-style: none;
+  max-height: calc(min(80vh, 760px) - 74px);
+  overflow-y: auto;
+}
+.course {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.course:last-child { border-bottom: 0; padding-bottom: 4px; }
+.course-year {
+  color: var(--muted);
+  font-size: 0.78rem;
+  padding-top: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.course h3 { margin: 0; font-size: 1rem; letter-spacing: -0.015em; }
+.course-org { margin-top: 2px; color: var(--accent); font-weight: 650; font-size: 0.9rem; }
+.course-meta {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.course-note { margin: 6px 0 0; color: var(--muted); font-size: 0.88rem; }
+
+@media (max-width: 640px) {
+  .course { grid-template-columns: 1fr; gap: 4px; }
+  .course-year { padding-top: 0; }
+}
+
 .contact {
   padding-bottom: 128px;
 }
