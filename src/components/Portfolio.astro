@@ -287,6 +287,10 @@ const genericIcons = {
     title: 'Tests',
     path: 'M9 2H15V4H14V9L20 20H4L10 9V4H9Z'
   },
+  dns: {
+    title: 'DNS',
+    path: 'M9 2h6v4H9ZM11 6h2v3h-2ZM3 9h18v2H3ZM3 11h2v2H3ZM11 11h2v2h-2ZM19 11h2v2h-2ZM1 13h6v5H1ZM9 13h6v5H9ZM17 13h6v5h-6Z'
+  },
   shield: {
     title: 'Shield',
     path: 'M12 2L21 6V12C21 17 17 20.6 12 22C7 20.6 3 17 3 12V6Z'
@@ -360,6 +364,7 @@ const toolkitGroups = [
           { label: 'S3', icon: v.awsS3 },
           { label: 'Aurora & RDS', icon: v.awsRds },
           { label: 'CloudFront', icon: v.awsCloudfront },
+          { label: 'Route 53', icon: g.dns },
           { label: 'ECR', icon: v.awsEcr },
           { label: 'EC2', icon: v.awsEc2 },
           { label: 'CloudWatch', icon: v.awsCloudwatch },
@@ -376,6 +381,7 @@ const toolkitGroups = [
         tools: [
           { label: 'Compute Engine', icon: v.computeEngine },
           { label: 'Cloud SQL', icon: v.cloudSql },
+          { label: 'Cloud DNS', icon: g.dns },
           { label: 'Google Maps', icon: siGooglemaps },
           { label: 'Google OAuth', icon: g.shield },
           { label: 'Google Analytics', icon: siGoogleanalytics },
