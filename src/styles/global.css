@@ -475,13 +475,11 @@ h1 {
 .tool-icon-line { width: 18px; height: 18px; }
 .tool-badge:hover .tool-icon { color: var(--accent); }
 
-.education-item,
-.award-item {
+.education-item {
   padding: 22px 0;
   border-top: 1px solid var(--line);
 }
-.education-item h3,
-.award-item h3 { margin: 0 0 3px; font-size: 1.1rem; }
+.education-item h3 { margin: 0 0 3px; font-size: 1.1rem; }
 .education-where { color: var(--accent); font-weight: 650; }
 .education-dates {
   margin: 2px 0 8px;
@@ -489,8 +487,7 @@ h1 {
   font-size: 0.8rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
-.education-item p,
-.award-item p { margin: 0; color: var(--muted); }
+.education-item p { margin: 0; color: var(--muted); }
 
 .courses-trigger {
   display: inline-flex;
