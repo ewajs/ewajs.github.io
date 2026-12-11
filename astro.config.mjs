@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://ewajs.github.io',
+  site: 'https://ezequielwajs.com',
   output: 'static',
 });
