@@ -196,6 +196,18 @@ h1 {
   background: var(--accent-soft);
 }
 
+/* The one call to action in the hero; the other buttons stay quiet. */
+.button-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.button-primary:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
 .section {
   padding: 96px 0;
   border-top: 1px solid var(--line);
@@ -319,7 +331,10 @@ h1 {
 .role p { margin: 0; color: var(--muted); max-width: 760px; }
 
 .role details { margin-top: 12px; }
-.role summary {
+.more-projects { margin-top: 4px; }
+.more-projects > .project-list { margin-top: 14px; }
+.role summary,
+.more-projects summary {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -329,14 +344,17 @@ h1 {
   list-style: none;
 }
 /* Drop the native disclosure triangle in both engines; the chevron replaces it. */
-.role summary::-webkit-details-marker { display: none; }
+.role summary::-webkit-details-marker,
+.more-projects summary::-webkit-details-marker { display: none; }
 .summary-chevron {
   flex: 0 0 auto;
   color: var(--muted);
   transition: transform .18s ease, color .18s ease;
 }
-.role summary:hover .summary-chevron { color: var(--accent); }
-.role details[open] .summary-chevron { transform: rotate(180deg); }
+.role summary:hover .summary-chevron,
+.more-projects summary:hover .summary-chevron { color: var(--accent); }
+.role details[open] .summary-chevron,
+.more-projects[open] .summary-chevron { transform: rotate(180deg); }
 .role ul { color: var(--muted); padding-left: 20px; }
 
 .visually-hidden {
@@ -593,9 +611,9 @@ h1 {
   padding-bottom: 128px;
 }
 .contact h2 { max-width: 800px; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 12px 36px; margin-top: 18px; }
 .contact-link {
   display: inline-block;
-  margin-top: 18px;
   font-size: clamp(1.3rem, 3vw, 2.2rem);
   letter-spacing: -0.03em;
   border-bottom: 1px solid currentColor;

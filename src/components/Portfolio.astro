@@ -1,45 +1,27 @@
 ---
 import {
   siAndroid,
-  siApache,
   siApple,
   siArduino,
-  siBootstrap,
   siBraintree,
   siClaude,
   siClaudecode,
-  siCpanel,
-  siCplusplus,
   siCss,
-  siDart,
   siDigitalocean,
   siDjango,
   siDocker,
-  siDotnet,
-  siFfmpeg,
   siFlask,
   siFlutter,
   siGit,
   siGithubactions,
-  siGnubash,
-  siGodaddy,
-  siGoogleanalytics,
   siGooglegemini,
-  siGooglemaps,
   siHtml5,
   siHtmx,
   siJavascript,
-  siLaravel,
-  siLatex,
-  siLinux,
   siMercadopago,
   siMetabase,
-  siMinio,
   siMysql,
-  siNextdotjs,
   siNginx,
-  siNodedotjs,
-  siNumpy,
   siPandas,
   siPhp,
   siPostgresql,
@@ -47,21 +29,12 @@ import {
   siPython,
   siRaspberrypi,
   siReact,
-  siRedhatopenshift,
   siRedis,
   siReplicate,
-  siRuby,
-  siRubyonrails,
-  siSelenium,
   siSentry,
-  siTailwindcss,
   siTerraform,
   siThreedotjs,
-  siUnity,
-  siUv,
-  siVite,
-  siVitest,
-  siWebgl
+  siUnity
 } from 'simple-icons/icons';
 import { vendorIcons as v } from '../vendor-icons';
 import '../styles/global.css';
@@ -73,17 +46,18 @@ const { locale } = Astro.props;
 
 const copy = {
   en: {
-    description: 'Ezequiel Wajs — software engineer based in Buenos Aires.',
-    title: 'Ezequiel Wajs — Software Engineer', navLabel: 'Main navigation', homeLabel: 'Home',
+    description: 'Ezequiel Wajs designs and builds software platforms from scratch, and the teams that run them. Based in Buenos Aires, Argentina.',
+    title: 'Ezequiel Wajs — Software architect & builder', navLabel: 'Main navigation', homeLabel: 'Home',
     nav: ['Who', 'What', 'How', 'When', 'Where'], themeLight: 'Switch to light mode', themeDark: 'Switch to dark mode', languageLabel: 'Ver sitio en español',
-    location: 'Buenos Aires, Argentina', hero: ['Software engineer'],
-    heroCopy: 'Electronics Engineer turned programmer. I work on and lead teams building technological solutions.',
-    aboutLabel: 'Who I am', aboutTitle: 'I like solving problems with technology, creativity and ingenuity.',
-    about: ['The subjects that interest me most are Programming, Science, Technology, Astronomy and Space Exploration.', 'I have worked on web applications, cloud infrastructure, data systems, automation, augmented reality and 3D. Before moving into software full-time, I studied Electronic Engineering and taught Physics and Mathematics at a high school.', 'I value simplicity, practicality and elegance in solutions. I like working in a team, learning new things and sharing what I know about the things that interest me. I value clear communication and I enjoy thinking up original solutions that use the right tools for each problem.'],
-    builtLabel: 'Some projects I worked on', publishedLabel: 'Some little things I made', workedLabel: 'Places where I worked',
+    location: 'Buenos Aires, Argentina', hero: ['Software architect & builder'],
+    heroCopy: 'I design and build software platforms from scratch, and the teams that run them. Electronics Engineer by training.',
+    heroCta: "Let's talk",
+    aboutLabel: 'Who I am', aboutTitle: 'I build simple, reliable software that fits the problem.',
+    about: ['I take platforms from a blank page to production: I choose the stack, set the architecture, build the first version and get a team productive on it. At WNS & Asociados I moved the team from standalone scripts to a cloud platform on Django and AWS, which more than 10 developers now work on.', 'I have worked on web applications, cloud infrastructure, data systems, process automation, augmented reality and 3D, and I build and run my own products, like Grama and explor.ar. Before moving into software full-time, I studied Electronic Engineering and taught Physics and Mathematics at a high school.', 'I value simplicity, practicality and elegance. I prefer the right tool for each problem over the fashionable one, and clear communication over jargon.', 'Outside of work, I am into science, technology, astronomy and space exploration.'],
+    builtLabel: 'Selected work', publishedLabel: 'Side projects', moreProjectsLabel: 'More projects', workedLabel: 'Places where I worked',
     sourceLabel: 'GitHub', liveLabel: 'Live',
     experienceLabel: 'What I did', experienceTitle: 'Professional experience', moreDetails: 'More details',
-    toolkitLabel: 'How I do what I do', toolkitTitle: 'Tools I work with', toolkitPickerLabel: 'Choose a toolkit category', toolkitLede: 'Some of the things I picked up working on different projects and companies. I like using simple, reliable tools that make sense for the job at hand.',
+    toolkitLabel: 'How I do what I do', toolkitTitle: 'Tools I work with', toolkitPickerLabel: 'Choose a toolkit category', toolkitLede: 'The tools I reach for today. My home ground is Python and Django on PostgreSQL and AWS, and I pick simple, reliable tools that make sense for the job at hand.',
     skillTitles: {
       // Tabs
       languages: 'OS, Languages & Frameworks', cloud: 'Cloud & Infrastructure',
@@ -91,11 +65,11 @@ const copy = {
       // Subgroups within a tab
       langs: 'Languages', frameworks: 'Frameworks',
       otherPlatforms: 'Other platforms',
-      payments: 'Payments', monitoring: 'Monitoring & alerts',
-      development: 'Development', aiDev: 'AI-assisted development', os: 'Operating systems',
+      payments: 'Payments',
+      development: 'Development', aiDev: 'AI-assisted development',
       hardware: 'Hardware & IoT',
       databases: 'Databases', etl: 'ETL, automation & scraping', reporting: 'Reporting & BI',
-      ar: '3D & augmented reality', media: 'Image & video processing', ai: 'AI Platforms'
+      ar: '3D & augmented reality', ai: 'AI Platforms'
     },
     educationLabel: 'When I learned', educationTitle: 'Education and training',
     education: [
@@ -107,39 +81,49 @@ const copy = {
     courseModes: { mooc: 'MOOC', online: 'Online course', track: 'Course track', inperson: 'In-person course', virtual: 'Virtual course' },
     courseUnits: { hours: 'h', courses: 'courses', year: '1 year', complete: '100% complete', grade: 'Final grade' },
     resumeLabel: 'Resume', resumeFile: '/resume-en.pdf',
-    contactLabel: 'Where to find me', contactTitle: 'Get in touch', contactLede: 'You can find me on LinkedIn if you would like to talk about software, IT, a project or a job opportunity.', contactLink: 'LinkedIn',
+    contactLabel: 'Where to find me', contactTitle: 'Have a project in mind?', contactLede: "I'm open to select projects: platforms built from scratch, internal tools and process automation, with an architecture that stays simple as it grows. Tell me what you're working on.", contactLink: 'LinkedIn', contactEmailLabel: 'Email',
     projects: [
-      ['WNS & Asociados Platform', "I'm the IT Manager and I lead the development of a platform for managing, automating and automatically processing the tax data of an accounting firm.", 'FULL-TIME JOB'],
+      ['WNS & Asociados Platform', "As IT Manager, I designed and lead the development of a platform that manages, automates and processes the tax data of an accounting firm.", 'FULL-TIME JOB'],
+      ['Grama', 'A free, ad-free word game in Argentine Spanish, with voseo and local vocabulary. Three game modes and progress tracking. I designed and built it.', 'OWN PRODUCT · LIVE'],
+      ['explor.ar', 'A platform for generating multimedia content with AI, offering a wide library of Voice, Image, Video and 3D models to create content, augment it with annotations and AR experiences, and share it online.', 'OWN PRODUCT · LIVE'],
       ['ArtPlacer', 'I was the Lead Software Engineer of a SaaS company, building web products and tools such as graphic editors, virtual exhibitions and augmented reality projects for artists and gallerists.', 'FULL-TIME JOB'],
-      ['explor.ar', 'A platform for generating multimedia content with AI, offering a wide library of Voice, Image, Video and 3D models to create content, augment it with annotations and AR experiences, and share it online.', 'PROJECT'],
       ['Vamo', 'A platform that aggregates ticketing sites for cultural events in Argentina, using web scraping, AI and geolocation to offer a comprehensive search experience.', 'VENTURE'],
       ['AgroType', 'Electronic Engineering final project, a low-cost phenotyping machine: an automated system for measuring plant parameters, remote operation and research data management.', 'THESIS / FINAL PROJECT']
     ],
-    publicProjects: [
+    // Featured side projects, shown first: [title, description, source, live].
+    sideProjects: [
+      ['Apsis', 'Where are deep-space missions now? 36 spacecraft in a 3D solar system built from NASA JPL Horizons data, with mission cards, pictures and AR on phones.', 'https://github.com/ewajs/apsis', 'https://ewajs.github.io/apsis/'],
+      ['Lux Studio', 'A library for building 3D lighting simulators on the web: lay out a room, place luminaires and preview the light from real IES photometry, with three.js and WebGPU.', 'https://github.com/ewajs/lighting-simulator', 'https://ewajs.github.io/lighting-simulator/'],
+      ['Gravitas', 'A spaceflight game for the web: a lunar landing challenge with physical touchdown, keyboard, gamepad or touch controls, and a bilingual manual.', 'https://github.com/ewajs/gravitas', 'https://ewajs.github.io/gravitas/'],
+      ['Truco scorekeeper', 'The classic matchstick tally for Argentine truco, on your phone: tap to score, and it tracks malas and buenas, who is mano and Pica Pica. Installable and works offline.', 'https://github.com/ewajs/truco', 'https://ewajs.github.io/truco/']
+    ],
+    // Smaller ones, folded under "More projects".
+    moreProjects: [
       ['Solar System Explorer', 'An interactive 3D project of the Solar System.', 'https://github.com/ewajs/SolarSystemExplorer', 'https://ewajs.github.io/SolarSystemExplorer/'],
       ['Game of Life', "A browser version of Conway's Game of Life.", 'https://github.com/ewajs/GameOfLife', 'https://ewajs.github.io/GameOfLife/'],
       ['ejercitAR', '3D and AR tutorials for working out.', 'https://github.com/ewajs/ejercitAR', 'https://ewajs.github.io/ejercitAR/?ex_id=1']
     ],
     roles: [
-      ['2025 — NOW', 'IT Manager', 'WNS & Asociados', 'I lead the Software Engineering team, building accounting and tax automation solutions.', ['I coordinate an in-house team of more than 10 developers.', 'I lead the architecture and development of an internal operations platform with Django, HTMX, PostgreSQL and AWS.', 'I am responsible for the technology strategy and the implementation of innovative solutions.', 'I work directly with management and operational teams to improve internal processes.']],
+      ['2025 — NOW', 'IT Manager', 'WNS & Asociados', 'I lead the Software Engineering team, building accounting and tax automation solutions.', ['I moved the team from standalone scripts to a cloud platform with established engineering practices: I chose the stack, designed the architecture and built its first version.', 'The platform runs on Django, HTMX, PostgreSQL and AWS, and I lead the in-house team of more than 10 developers that builds on it.', 'I am responsible for the technology strategy and work directly with management and operational teams to automate internal processes.']],
       ['2020 — 2025', 'Lead Software Engineer', 'ArtPlacer', 'I worked on a SaaS platform building digital Art Marketing solutions for galleries, artists and collectors.', ['I developed web applications and APIs across several stacks and languages, mainly PHP and JavaScript.', 'I worked on mobile augmented reality applications with Unity and Flutter.', 'I developed browser-based virtual exhibitions with Unity/WebGL.', 'I was responsible for technical decisions and for supporting other engineers.']],
-      ['2018 — 2020', 'Data Engineer / Scrum Master / Product Owner', 'ExxonMobil IT', 'I started in data engineering and ETL team, then moved into a Scrum Master position and finally Product Owner for infrastructure analytics services.', ['I developed reports, ETL processes and data applications with Python, JavaScript and SQL Server.', 'I coordinated a seven-person Agile team as Scrum Master.', 'I later managed two teams of around fifteen people in total as Product Owner.', 'I worked with OpenShift, GitLab CI, Splunk, Tableau and Power BI.']],
-      ['2019', 'Freelance Mobile AR Developer', 'Leuk Iluminación', 'I developed Leuk, an Android and iOS mobile app that let people try out lamps in real spaces with augmented reality.', ['I built an augmented reality experience for trying out lighting products before placing them in a room.']],
+      ['2018 — 2020', 'Data Engineer / Scrum Master / Product Owner', 'ExxonMobil IT', 'I started in the data engineering and ETL team, then moved into a Scrum Master position and finally Product Owner for infrastructure analytics services.', ['I developed reports, ETL processes and data applications with Python, JavaScript and SQL Server.', 'I coordinated a seven-person Agile team as Scrum Master.', 'I later managed two teams of around fifteen people in total as Product Owner.', 'I worked with OpenShift, GitLab CI, Splunk, Tableau and Power BI.']],
+      ['2019', 'Freelance Mobile AR Developer', 'Leuk Iluminación', 'Freelance project for a lighting company: I built Leuk, an Android and iOS app that let people try out lamps in their own spaces with augmented reality.', ['I built an augmented reality experience for trying out lighting products before placing them in a room.']],
       ['2009 — 2020', 'Physics and Mathematics Teacher', 'Escuela ORT', 'Education work focused on teaching Physics and Mathematics in high school at Escuela ORT.', ['I taught high-school Physics and Mathematics at Escuela ORT.', 'I prepared students for Physics Olympiads and mentored science education projects.']]
     ]
   },
   es: {
-    description: 'Ezequiel Wajs — ingeniero de software en Buenos Aires.',
-    title: 'Ezequiel Wajs — Ingeniero de software', navLabel: 'Navegación principal', homeLabel: 'Inicio',
+    description: 'Ezequiel Wajs diseña y construye plataformas de software desde cero, y los equipos que las mantienen. Buenos Aires, Argentina.',
+    title: 'Ezequiel Wajs — Arquitecto y desarrollador de software', navLabel: 'Navegación principal', homeLabel: 'Inicio',
     nav: ['Quién', 'Qué', 'Cómo', 'Cuándo', 'Dónde'], themeLight: 'Cambiar al modo claro', themeDark: 'Cambiar al modo oscuro', languageLabel: 'View site in English',
-    location: 'Buenos Aires, Argentina', hero: ['Ingeniero de software'],
-    heroCopy: 'Ingeniero Electrónico devenido en programador. Trabajo y lidero equipos desarrollando soluciones tecnológicas.',
-    aboutLabel: 'Quién soy', aboutTitle: 'Me gusta resolver problemas con tecnología, creatividad e ingenio.',
-    about: ['Los temas que más me interesan son la Programación, la Ciencia, la Tecnología, la Astronomía, la Exploración Espacial.', 'Trabajé con aplicaciones web, infraestructura en la nube, sistemas de datos, automatización, realidad aumentada y 3D. Antes de dedicarme de lleno al software, estudié Ingeniería Electrónica y enseñé Física y Matemática en una escuela secundaria.', 'Valoro la simpleza, la practicidad y la elegancia en las soluciones. Me gusta trabajar en equipo, aprender cosas nuevas y compartir lo que sé sobre las cosas que me interesan. Valoro la comunicación clara y disfruto pensar en soluciones originales que utilicen las herramientas adecuadas para cada problema.'],
-    builtLabel: 'Algunos proyectos en los que trabajé', publishedLabel: 'Algunas cositas que hice', workedLabel: 'Lugares dónde trabajé',
+    location: 'Buenos Aires, Argentina', hero: ['Arquitecto y desarrollador de software'],
+    heroCopy: 'Diseño y construyo plataformas de software desde cero, y los equipos que las mantienen. Ingeniero Electrónico de formación.',
+    heroCta: 'Hablemos',
+    aboutLabel: 'Quién soy', aboutTitle: 'Construyo software simple y confiable, hecho a la medida del problema.',
+    about: ['Llevo plataformas de la hoja en blanco a producción: elijo el stack, defino la arquitectura, construyo la primera versión y dejo a un equipo trabajando cómodo sobre ella. En WNS & Asociados llevé al equipo de scripts sueltos a una plataforma cloud con Django y AWS, sobre la que hoy trabajan más de 10 programadores.', 'Trabajé con aplicaciones web, infraestructura en la nube, sistemas de datos, automatización de procesos, realidad aumentada y 3D, y armo y mantengo mis propios productos, como Grama y explor.ar. Antes de dedicarme de lleno al software, estudié Ingeniería Electrónica y enseñé Física y Matemática en una escuela secundaria.', 'Valoro la simpleza, la practicidad y la elegancia. Prefiero la herramienta adecuada para cada problema antes que la que está de moda, y la comunicación clara antes que la jerga.', 'Fuera del trabajo, me interesan la ciencia, la tecnología, la astronomía y la exploración espacial.'],
+    builtLabel: 'Trabajos destacados', publishedLabel: 'Proyectos personales', moreProjectsLabel: 'Más proyectos', workedLabel: 'Lugares donde trabajé',
     sourceLabel: 'GitHub', liveLabel: 'Sitio',
     experienceLabel: 'Qué hice', experienceTitle: 'Experiencia profesional', moreDetails: 'Más detalles',
-    toolkitLabel: 'Cómo hago lo que hago', toolkitTitle: 'Herramientas con las que trabajo', toolkitPickerLabel: 'Elegí una categoría de herramientas', toolkitLede: 'Algunas de las cosas que fui aprendiendo trabajando en distintos proyectos y empresas. Me gusta usar herramientas simples, confiables y que sean adecuadas a la tarea.',
+    toolkitLabel: 'Cómo hago lo que hago', toolkitTitle: 'Herramientas con las que trabajo', toolkitPickerLabel: 'Elegí una categoría de herramientas', toolkitLede: 'Las herramientas que uso hoy. Mi terreno es Python y Django sobre PostgreSQL y AWS, y elijo herramientas simples, confiables y adecuadas a la tarea.',
     skillTitles: {
       // Tabs
       languages: 'SO, Lenguajes y Frameworks', cloud: 'Cloud e Infraestructura',
@@ -147,11 +131,11 @@ const copy = {
       // Subgroups within a tab
       langs: 'Lenguajes', frameworks: 'Frameworks',
       otherPlatforms: 'Otras plataformas',
-      payments: 'Pagos', monitoring: 'Monitoreo y alertas',
-      development: 'Desarrollo', aiDev: 'Desarrollo asistido por IA', os: 'Sistemas operativos',
+      payments: 'Pagos',
+      development: 'Desarrollo', aiDev: 'Desarrollo asistido por IA',
       hardware: 'Hardware e IoT',
       databases: 'Bases de datos', etl: 'ETL, automatización y scraping', reporting: 'Reportes y BI',
-      ar: '3D y realidad aumentada', media: 'Procesamiento de imagen y video', ai: 'Plataformas de IA'
+      ar: '3D y realidad aumentada', ai: 'Plataformas de IA'
     },
     educationLabel: 'Cuándo aprendí', educationTitle: 'Educación y formación',
     education: [
@@ -163,24 +147,31 @@ const copy = {
     courseModes: { mooc: 'MOOC', online: 'Curso online', track: 'Carrera de cursos', inperson: 'Curso presencial', virtual: 'Curso virtual' },
     courseUnits: { hours: 'h', courses: 'cursos', year: '1 año', complete: '100% completado', grade: 'Nota final' },
     resumeLabel: 'CV', resumeFile: '/cv-es.pdf',
-    contactLabel: 'Dónde encontrarme', contactTitle: 'Ponete en contacto', contactLede: 'Podés encontrarme en LinkedIn si querés conversar sobre software, IT, un proyecto o alguna oportunidad laboral.', contactLink: 'LinkedIn',
+    contactLabel: 'Dónde encontrarme', contactTitle: '¿Tenés un proyecto en mente?', contactLede: 'Estoy abierto a algunos proyectos puntuales: plataformas desde cero, herramientas internas y automatización de procesos, con una arquitectura que se mantenga simple a medida que crece. Contame en qué estás trabajando.', contactLink: 'LinkedIn', contactEmailLabel: 'Email',
     projects: [
-      ['Plataforma de WNS & Asociados', 'Soy el Gerente de IT y lidero el desarrollo de una plataforma de gestión, automatización y procesamiento automático de datos fiscales de un estudio contable.', 'TRABAJO FULL-TIME'],
+      ['Plataforma de WNS & Asociados', 'Como Gerente de IT, diseñé y lidero el desarrollo de una plataforma que gestiona, automatiza y procesa los datos fiscales de un estudio contable.', 'TRABAJO FULL-TIME'],
+      ['Grama', 'Un juego de palabras gratis y sin publicidad, en español rioplatense, con voseo y vocabulario local. Tres modos de juego y seguimiento del progreso. Lo diseñé y lo desarrollé yo.', 'PRODUCTO PROPIO · ONLINE'],
+      ['explor.ar', 'Plataforma de generación de contenido multimedia con IA ofreciendo una amplia biblioteca de modelos de Voz, Imagen, Video y 3D para crear contenido, aumentarlo con anotaciones y experiencias de RA y compartirlo online.', 'PRODUCTO PROPIO · ONLINE'],
       ['ArtPlacer', 'Fui el Lead Software Engineer de una SaaS produciendo productos y herramientas web como editores gráficos, exhibiciones virtuales y proyectos de realidad aumentada para artistas y galeristas.', 'TRABAJO FULL-TIME'],
-      ['explor.ar', 'Plataforma de generación de contenido multimedia con IA ofreciendo una amplia biblioteca de modelos de Voz, Imagen, Video y 3D para crear contenido, aumentarlo con anotaciones y experiencias de RA y compartirlo online.', 'PROYECTO'],
-      ['Vamo', 'Una plataforma de agregación de ticketeras de eventos culturales de Argentina, usando WebScrapping, IA y Geolocalización para ofrecer una experiencia de búsqueda integral.', 'EMPRENDIMIENTO'],
+      ['Vamo', 'Una plataforma de agregación de ticketeras de eventos culturales de Argentina, usando web scraping, IA y geolocalización para ofrecer una experiencia de búsqueda integral.', 'EMPRENDIMIENTO'],
       ['AgroType', 'Proyecto final de Ingeniería Electrónica, Fenotipadora de bajo costo: un sistema automatizado para medición de parámetros de plantas, operación remota y gestión de datos de investigación.', 'TESIS / PROYECTO FINAL']
     ],
-    publicProjects: [
+    sideProjects: [
+      ['Apsis', '¿Dónde están ahora las misiones al espacio profundo? 36 naves en un sistema solar 3D armado con datos de JPL Horizons de la NASA, con fichas, fotos y RA en el celular.', 'https://github.com/ewajs/apsis', 'https://ewajs.github.io/apsis/'],
+      ['Lux Studio', 'Una librería para armar simuladores de iluminación 3D en la web: diseñás un ambiente, ubicás luminarias y ves la luz a partir de fotometría IES real, con three.js y WebGPU.', 'https://github.com/ewajs/lighting-simulator', 'https://ewajs.github.io/lighting-simulator/'],
+      ['Gravitas', 'Un juego de vuelo espacial para la web: un desafío de alunizaje con contacto físico, controles por teclado, gamepad o pantalla táctil, y un manual bilingüe.', 'https://github.com/ewajs/gravitas', 'https://ewajs.github.io/gravitas/'],
+      ['Anotador de truco', 'Los fósforos de siempre, en el celular: tocás para sumar y lleva malas y buenas, quién es mano y el Pica Pica. Se instala como app y anda sin conexión.', 'https://github.com/ewajs/truco', 'https://ewajs.github.io/truco/']
+    ],
+    moreProjects: [
       ['Solar System Explorer', 'Un proyecto interactivo 3D del Sistema Solar.', 'https://github.com/ewajs/SolarSystemExplorer', 'https://ewajs.github.io/SolarSystemExplorer/'],
       ['Game of Life', 'Una versión web del Juego de la Vida de Conway.', 'https://github.com/ewajs/GameOfLife', 'https://ewajs.github.io/GameOfLife/'],
       ['ejercitAR', 'Tutoriales 3D y RA para hacer ejercicio.', 'https://github.com/ewajs/ejercitAR', 'https://ewajs.github.io/ejercitAR/?ex_id=1']
     ],
     roles: [
-      ['2025 — HOY', 'Gerente de IT', 'WNS & Asociados', 'Lidero el equipo de Ingeniería de Software desarrollando soluciones de automatización contable y fiscal.', ['Coordino el equipo interno de más de 10 programadores.', 'Lidero la arquitectura y desarrollo de una plataforma interna de operaciones con Django, HTMX, PostgreSQL y AWS.', 'Responsable de la estrategia tecnológica y la implementación de soluciones innovadoras.', 'Trabajo directamente con la dirección y los equipos operativos para mejorar procesos internos.']],
-      ['2020 — 2025', 'Lead Software Engineer', 'ArtPlacer', 'Trabajé en una plataforma SaaS desarrollando solucioones de Marketing de Arte digital para galerías, artistas y coleccionistas.', ['Desarrollé aplicaciones web y APIs en distintos stacks y lenguajes, principalmente PHP y JavaScript.', 'Trabajé en aplicaciones móviles de realidad aumentada con Unity y Flutter.', 'Desarrollé exhibiciones virtuales en el navegador con Unity/WebGL.', 'Responsable de decisiones técnicas y acompañamiento a otros ingenieros.']],
+      ['2025 — HOY', 'Gerente de IT', 'WNS & Asociados', 'Lidero el equipo de Ingeniería de Software desarrollando soluciones de automatización contable y fiscal.', ['Llevé al equipo de scripts sueltos a una plataforma cloud con prácticas de ingeniería establecidas: elegí el stack, diseñé la arquitectura y construí su primera versión.', 'La plataforma corre sobre Django, HTMX, PostgreSQL y AWS, y lidero el equipo interno de más de 10 programadores que trabaja sobre ella.', 'Soy responsable de la estrategia tecnológica y trabajo directamente con la dirección y los equipos operativos para automatizar procesos internos.']],
+      ['2020 — 2025', 'Lead Software Engineer', 'ArtPlacer', 'Trabajé en una plataforma SaaS desarrollando soluciones de Marketing de Arte digital para galerías, artistas y coleccionistas.', ['Desarrollé aplicaciones web y APIs en distintos stacks y lenguajes, principalmente PHP y JavaScript.', 'Trabajé en aplicaciones móviles de realidad aumentada con Unity y Flutter.', 'Desarrollé exhibiciones virtuales en el navegador con Unity/WebGL.', 'Responsable de decisiones técnicas y acompañamiento a otros ingenieros.']],
       ['2018 — 2020', 'Data Engineer / Scrum Master / Product Owner', 'ExxonMobil IT', 'Empecé en el equipo de ingeniería de datos y ETL, después pasé a ser Scrum Master del equipo y finalmente fui Product Owner de los servicios de analítica de infraestructura.', ['Desarrollé reportes, procesos ETL y aplicaciones de datos con Python, JavaScript y SQL Server.', 'Coordiné un equipo Agile de siete personas como Scrum Master.', 'Luego gestioné dos equipos de unas quince personas en total como Product Owner.', 'Trabajé con OpenShift, GitLab CI, Splunk, Tableau y Power BI.']],
-      ['2019', 'Desarrollador Mobile AR Freelance', 'Leuk Iluminación', 'Desarrollé Leuk, una app mobile para Android y iOS que permitía probar lámparas en espacios reales con realidad aumentada.', ['Construí una experiencia de realidad aumentada para probar luminarias antes de ubicarlas en un ambiente.']],
+      ['2019', 'Desarrollador Mobile AR Freelance', 'Leuk Iluminación', 'Proyecto freelance para una empresa de iluminación: construí Leuk, una app mobile para Android y iOS que permitía probar lámparas en espacios reales con realidad aumentada.', ['Construí una experiencia de realidad aumentada para probar luminarias antes de ubicarlas en un ambiente.']],
       ['2009 — 2020', 'Docente de Física y Matemática', 'Escuela ORT', 'Trabajo educativo centrado en la enseñanza de Física y Matemática en secundaria en Escuela ORT.', ['Enseñé Física y Matemática en secundaria en Escuela ORT.', 'Preparé estudiantes para Olimpíadas de Física y acompañé proyectos de educación científica.']]
     ]
   }
@@ -238,9 +229,15 @@ const canonicalUrl = new URL(locale === 'en' ? '' : 'es/', Astro.site);
 const alternateUrl = new URL(locale === 'en' ? 'es/' : '', Astro.site);
 const navTargets = ['about', 'experience', 'skills', 'education', 'contact'];
 const projectUrls: Record<string, string> = {
+  Grama: 'https://grama.games',
   ArtPlacer: 'https://artplacer.com',
   'explor.ar': 'https://explor.ar'
 };
+const linkedinUrl = 'https://www.linkedin.com/in/ezequielwajs/';
+// TODO: set a public contact address (e.g. 'hello@yourdomain.com') to show an
+// Email link next to LinkedIn in the contact section. Left empty on purpose so
+// no address is published until one is chosen; while empty, nothing renders.
+const contactEmail = '';
 const employerUrls: Record<string, string> = {
   'WNS & Asociados': 'https://wnsasociados.com/',
   ArtPlacer: 'https://www.artplacer.com/',
@@ -249,10 +246,6 @@ const employerUrls: Record<string, string> = {
   'Escuela ORT': 'https://ort.edu.ar/'
 };
 const genericIcons = {
-  api: {
-    title: 'API',
-    path: 'M7 5a3 3 0 1 1-2.83 4H4a3 3 0 0 1 0-6h.17A3 3 0 0 1 7 5Zm13 4a3 3 0 0 1-.17-6H20a3 3 0 1 1-2.83 4H6.83a3.04 3.04 0 0 1 0-4h10.34A3 3 0 0 1 20 9ZM7 19a3 3 0 1 1-2.83-4H17.17a3 3 0 1 1 0 2H6.83A3 3 0 0 1 7 19Z'
-  },
   code: {
     title: 'Code',
     path: 'M8.7 16.3 4.4 12l4.3-4.3L7.3 6.3 1.6 12l5.7 5.7 1.4-1.4Zm6.6 0 4.3-4.3-4.3-4.3 1.4-1.4 5.7 5.7-5.7 5.7-1.4-1.4ZM14 4.4 11.8 4 10 19.6l2.2.4L14 4.4Z'
@@ -260,42 +253,6 @@ const genericIcons = {
   database: {
     title: 'Database',
     path: 'M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4Zm0 2c3.87 0 6 1.5 6 2s-2.13 2-6 2-6-1.5-6-2 2.13-2 6-2Zm0 14c-3.87 0-6-1.5-6-2v-2.2C7.47 15.54 9.62 16 12 16s4.53-.46 6-1.2V17c0 .5-2.13 2-6 2Zm0-5c-3.87 0-6-1.5-6-2V9.8C7.47 10.54 9.62 11 12 11s4.53-.46 6-1.2V12c0 .5-2.13 2-6 2Z'
-  },
-  image: {
-    title: 'Image',
-    path: 'M3 5H21V19H3ZM5 7V17H19V7H5ZM8.5 8.5A1.5 1.5 0 1 0 8.49 8.5ZM6 16L18 16L12 9Z'
-  },
-  layers: {
-    title: 'Components',
-    path: 'M12 1.5L22 7L12 12.5L2 7ZM2 10.5L12 15.5L22 10.5L22 12.5L12 17.5L2 12.5ZM2 15L12 20L22 15L22 17L12 22L2 17Z'
-  },
-  logs: {
-    title: 'Logs',
-    path: 'M4 2H14L20 8V22H4ZM7 10V12H17V10H7ZM7 14V16H17V14H7ZM7 18V20H14V18H7Z'
-  },
-  queue: {
-    title: 'Queue',
-    path: 'M4 5a2 2 0 0 1 2-2h12a2 2 0 1 1 0 4H6a2 2 0 0 1-2-2Zm0 7a2 2 0 0 1 2-2h10.17l-1.58-1.59L16 7l4 4-4 4-1.41-1.41L16.17 12H6a2 2 0 0 1-2-2Zm0 7a2 2 0 0 1 2-2h12a2 2 0 1 1 0 4H6a2 2 0 0 1-2-2Z'
-  },
-  scan: {
-    title: 'Text recognition',
-    path: 'M3 3H10V5H5V10H3ZM14 3H21V10H19V5H14ZM3 14H5V19H10V21H3ZM19 14H21V21H14V19H19ZM7 9H17V11H7ZM7 13H17V15H7Z'
-  },
-  test: {
-    title: 'Tests',
-    path: 'M9 2H15V4H14V9L20 20H4L10 9V4H9Z'
-  },
-  dns: {
-    title: 'DNS',
-    path: 'M9 2h6v4H9ZM11 6h2v3h-2ZM3 9h18v2H3ZM3 11h2v2H3ZM11 11h2v2h-2ZM19 11h2v2h-2ZM1 13h6v5H1ZM9 13h6v5H9ZM17 13h6v5h-6Z'
-  },
-  shield: {
-    title: 'Shield',
-    path: 'M12 2L21 6V12C21 17 17 20.6 12 22C7 20.6 3 17 3 12V6Z'
-  },
-  windows: {
-    title: 'Windows',
-    path: 'M3 5.5 10.5 4.5v7H3v-6ZM11.5 4.35 21 3v8.5h-9.5v-7.15ZM3 12.5h7.5v7L3 18.5v-6ZM11.5 12.5H21V21l-9.5-1.35V12.5Z'
   }
 };
 const g = genericIcons;
@@ -307,14 +264,6 @@ const toolkitGroups = [
     title: t.skillTitles.languages,
     subgroups: [
       {
-        title: t.skillTitles.os,
-        tools: [
-          { label: 'Linux', icon: siLinux },
-          { label: 'macOS', icon: siApple },
-          { label: 'Windows', icon: g.windows }
-        ]
-      },
-      {
         title: t.skillTitles.langs,
         tools: [
           { label: 'Python', icon: siPython },
@@ -322,15 +271,7 @@ const toolkitGroups = [
           { label: 'SQL', icon: g.database },
           { label: 'HTML', icon: siHtml5 },
           { label: 'CSS', icon: siCss },
-          { label: 'PHP', icon: siPhp },
-          { label: 'C/C++', icon: siCplusplus },
-          { label: 'Assembler', icon: g.code },
-          { label: 'Bash', icon: siGnubash },
-          { label: 'C#', icon: siDotnet },
-          { label: 'LaTeX', icon: siLatex },
-          { label: 'Matlab', icon: g.code },
-          { label: 'Ruby', icon: siRuby },
-          { label: 'Dart', icon: siDart }
+          { label: 'PHP', icon: siPhp }
         ]
       },
       {
@@ -340,12 +281,6 @@ const toolkitGroups = [
           { label: 'Flask', icon: siFlask },
           { label: 'HTMX', icon: siHtmx },
           { label: 'React', icon: siReact },
-          { label: 'Bootstrap', icon: siBootstrap },
-          { label: 'Tailwind CSS', icon: siTailwindcss },
-          { label: 'Flowbite', icon: g.layers },
-          { label: 'Next.js', icon: siNextdotjs },
-          { label: 'Laravel', icon: siLaravel },
-          { label: 'Rails', icon: siRubyonrails },
           { label: 'Flutter', icon: siFlutter }
         ]
       }
@@ -362,38 +297,23 @@ const toolkitGroups = [
           { label: 'S3', icon: v.awsS3 },
           { label: 'Aurora & RDS', icon: v.awsRds },
           { label: 'CloudFront', icon: v.awsCloudfront },
-          { label: 'Route 53', icon: g.dns },
-          { label: 'ECR', icon: v.awsEcr },
-          { label: 'EC2', icon: v.awsEc2 },
-          { label: 'CloudWatch', icon: v.awsCloudwatch },
-          { label: 'SES', icon: v.awsSes },
           { label: 'SQS', icon: v.awsSqs },
-          { label: 'IAM', icon: v.awsIam },
-          { label: 'EventBridge Scheduler', icon: v.awsScheduler },
-          { label: 'SSM', icon: v.awsSsm },
-          { label: 'KMS', icon: v.awsKms }
+          { label: 'SES', icon: v.awsSes },
+          { label: 'IAM', icon: v.awsIam }
         ]
       },
       {
         title: 'Google Cloud Platform',
         tools: [
           { label: 'Compute Engine', icon: v.computeEngine },
-          { label: 'Cloud SQL', icon: v.cloudSql },
-          { label: 'Cloud DNS', icon: g.dns },
-          { label: 'Google Maps', icon: siGooglemaps },
-          { label: 'Google OAuth', icon: g.shield },
-          { label: 'Google Analytics', icon: siGoogleanalytics },
-          { label: 'Gemini API', icon: siGooglegemini }
+          { label: 'Cloud SQL', icon: v.cloudSql }
         ]
       },
       {
         title: t.skillTitles.otherPlatforms,
         tools: [
-          { label: 'Heroku', icon: v.heroku },
           { label: 'DigitalOcean', icon: siDigitalocean },
-          { label: 'OpenShift', icon: siRedhatopenshift },
-          { label: 'GoDaddy', icon: siGodaddy },
-          { label: 'cPanel', icon: siCpanel }
+          { label: 'Heroku', icon: v.heroku }
         ]
       }
     ]
@@ -408,17 +328,17 @@ const toolkitGroups = [
           { label: 'Git', icon: siGit },
           { label: 'Docker', icon: siDocker },
           { label: 'Terraform', icon: siTerraform },
-          { label: 'nginx', icon: siNginx },
-          { label: 'Apache', icon: siApache },
           { label: 'GitHub Actions', icon: siGithubactions },
-          { label: 'Node.js', icon: siNodedotjs },
-          { label: 'Vite', icon: siVite },
-          { label: 'uv', icon: siUv },
-          { label: 'ElasticMQ', icon: g.queue },
-          { label: 'MinIO', icon: siMinio },
+          { label: 'nginx', icon: siNginx },
           { label: 'pytest', icon: siPytest },
-          { label: 'unittest', icon: g.test },
-          { label: 'Vitest', icon: siVitest }
+          { label: 'Sentry', icon: siSentry }
+        ]
+      },
+      {
+        title: t.skillTitles.payments,
+        tools: [
+          { label: 'Mercado Pago', icon: siMercadopago },
+          { label: 'Braintree', icon: siBraintree }
         ]
       },
       {
@@ -426,20 +346,6 @@ const toolkitGroups = [
         tools: [
           { label: 'Raspberry Pi', icon: siRaspberrypi },
           { label: 'Arduino', icon: siArduino }
-        ]
-      },
-      {
-        title: t.skillTitles.payments,
-        tools: [
-          { label: 'Braintree', icon: siBraintree },
-          { label: 'Mercado Pago', icon: siMercadopago }
-        ]
-      },
-      {
-        title: t.skillTitles.monitoring,
-        tools: [
-          { label: 'Sentry', icon: siSentry },
-          { label: 'Papertrail', icon: g.logs }
         ]
       }
     ]
@@ -453,7 +359,6 @@ const toolkitGroups = [
         tools: [
           { label: 'PostgreSQL', icon: siPostgresql },
           { label: 'MySQL', icon: siMysql },
-          { label: 'MS SQL', icon: g.database },
           { label: 'Redis', icon: siRedis }
         ]
       },
@@ -461,18 +366,13 @@ const toolkitGroups = [
         title: t.skillTitles.etl,
         tools: [
           { label: 'pandas', icon: siPandas },
-          { label: 'NumPy', icon: siNumpy },
-          { label: 'requests', icon: g.api },
-          { label: 'Beautiful Soup', icon: g.code },
-          { label: 'Playwright', icon: v.playwright },
-          { label: 'Selenium', icon: siSelenium }
+          { label: 'Playwright', icon: v.playwright }
         ]
       },
       {
         title: t.skillTitles.reporting,
         tools: [
           { label: 'Metabase', icon: siMetabase },
-          { label: 'Tableau', icon: v.tableau },
           { label: 'Power BI', icon: v.powerBi }
         ]
       }
@@ -488,21 +388,8 @@ const toolkitGroups = [
           { label: 'three.js', icon: siThreedotjs },
           { label: 'model-viewer', icon: g.code },
           { label: 'Unity', icon: siUnity },
-          { label: 'WebGL', icon: siWebgl },
           { label: 'ARKit', icon: siApple },
-          { label: 'ARCore', icon: siAndroid },
-          { label: 'AR Foundation', icon: siUnity }
-        ]
-      },
-      {
-        title: t.skillTitles.media,
-        tools: [
-          { label: 'Fabric.js', icon: g.code },
-          { label: 'Canvas API', icon: g.code },
-          { label: 'PIL', icon: g.image },
-          { label: 'FFmpeg', icon: siFfmpeg },
-          { label: 'Vidstack', icon: g.code },
-          { label: 'Tesseract OCR', icon: g.scan }
+          { label: 'ARCore', icon: siAndroid }
         ]
       },
       {
@@ -517,10 +404,9 @@ const toolkitGroups = [
       {
         title: t.skillTitles.aiDev,
         tools: [
-          { label: 'Claude Code', icon: siClaudecode },
-          { label: 'Codex', icon: v.openai }
+          { label: 'Claude Code', icon: siClaudecode }
         ]
-      },
+      }
     ]
   }
 ];
@@ -583,7 +469,7 @@ const toolkitGroups = [
         <div class="eyebrow">{t.location}</div><h1>Ezequiel Wajs</h1>
         <p class="hero-subtitle">{t.hero.map((line, i) => <>{line}{i < t.hero.length - 1 && <br />}</>)}</p>
         <p class="hero-copy">{t.heroCopy}</p>
-        <div class="hero-links"><a class="button" href="https://github.com/ewajs" target="_blank" rel="noreferrer">GitHub ↗</a><a class="button" href="https://www.linkedin.com/in/ezequielwajs/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a class="button" href={t.resumeFile} download>{t.resumeLabel} ↓</a></div>
+        <div class="hero-links"><a class="button button-primary" href="#contact">{t.heroCta} →</a><a class="button" href="https://github.com/ewajs" target="_blank" rel="noreferrer">GitHub ↗</a><a class="button" href={linkedinUrl} target="_blank" rel="noreferrer">LinkedIn ↗</a><a class="button" href={t.resumeFile} download>{t.resumeLabel} ↓</a></div>
       </div></section>
 
       <section class="section" id="about"><div class="container section-grid"><div class="section-label">{t.aboutLabel}</div><div class="about-copy"><h2>{t.aboutTitle}</h2>{t.about.map((p, i) => <p class:list={{ lede: i === 0 }}>{p}</p>)}</div></div></section>
@@ -596,8 +482,11 @@ const toolkitGroups = [
           {t.projects.map(([title, description, tags]) => <article class="card"><div><h4>{projectUrls[title] ? <a href={projectUrls[title]} target="_blank" rel="noreferrer">{title}</a> : title}</h4><p>{description}</p></div><div class="tags">{tags}</div></article>)}
         </div></div>
         <div class="exp-group"><h3>{t.publishedLabel}</h3><div class="project-list">
-          {t.publicProjects.map(([title, description, sourceUrl, liveUrl]) => <article class="project-row"><div><h4><a href={liveUrl} target="_blank" rel="noreferrer">{title}</a></h4><p>{description}</p></div><div class="project-actions"><a class="project-action" href={liveUrl} target="_blank" rel="noreferrer">{t.liveLabel} ↗</a><a class="project-action" href={sourceUrl} target="_blank" rel="noreferrer">{t.sourceLabel} ↗</a></div></article>)}
-        </div></div>
+          {t.sideProjects.map(([title, description, sourceUrl, liveUrl]) => <article class="project-row"><div><h4><a href={liveUrl} target="_blank" rel="noreferrer">{title}</a></h4><p>{description}</p></div><div class="project-actions"><a class="project-action" href={liveUrl} target="_blank" rel="noreferrer">{t.liveLabel} ↗</a><a class="project-action" href={sourceUrl} target="_blank" rel="noreferrer">{t.sourceLabel} ↗</a></div></article>)}
+        </div>
+        <details class="more-projects"><summary>{t.moreProjectsLabel} ({t.moreProjects.length})<svg class="summary-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg></summary><div class="project-list">
+          {t.moreProjects.map(([title, description, sourceUrl, liveUrl]) => <article class="project-row"><div><h4><a href={liveUrl} target="_blank" rel="noreferrer">{title}</a></h4><p>{description}</p></div><div class="project-actions"><a class="project-action" href={liveUrl} target="_blank" rel="noreferrer">{t.liveLabel} ↗</a><a class="project-action" href={sourceUrl} target="_blank" rel="noreferrer">{t.sourceLabel} ↗</a></div></article>)}
+        </div></details></div>
       </div></div></section>
 
       <section class="section" id="skills"><div class="container section-grid"><div class="section-label">{t.toolkitLabel}</div><div><h2>{t.toolkitTitle}</h2><p class="lede">{t.toolkitLede}</p></div><div class="toolkit">
@@ -618,7 +507,7 @@ const toolkitGroups = [
         {t.education.map(([title, where, dates, description], i) => <div class='education-item'><h3>{title}</h3><div class="education-where">{where}</div><div class="education-dates">{dates}</div><p>{description}</p>{i === 1 && <button class="courses-trigger" type="button" data-courses-open>{t.coursesButton}</button>}</div>)}
       </div></div></section>
 
-      <section class="section contact" id="contact"><div class="container section-grid"><div class="section-label">{t.contactLabel}</div><div><h2>{t.contactTitle}</h2><p class="lede">{t.contactLede}</p><a class="contact-link" href="https://www.linkedin.com/in/ezequielwajs/" target="_blank" rel="noreferrer">{t.contactLink} ↗</a></div></div></section>
+      <section class="section contact" id="contact"><div class="container section-grid"><div class="section-label">{t.contactLabel}</div><div><h2>{t.contactTitle}</h2><p class="lede">{t.contactLede}</p><div class="contact-links"><a class="contact-link" href={linkedinUrl} target="_blank" rel="noreferrer">{t.contactLink} ↗</a>{contactEmail && <a class="contact-link" href={`mailto:${contactEmail}`}>{t.contactEmailLabel} ↗</a>}</div></div></div></section>
     </main>
 
     <dialog class="courses-dialog" aria-labelledby="courses-dialog-title">
