@@ -196,6 +196,18 @@ h1 {
   background: var(--accent-soft);
 }
 
+/* The one call to action in the hero; the other buttons stay quiet. */
+.button-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.button-primary:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
 .section {
   padding: 96px 0;
   border-top: 1px solid var(--line);
@@ -593,9 +605,9 @@ h1 {
   padding-bottom: 128px;
 }
 .contact h2 { max-width: 800px; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 12px 36px; margin-top: 18px; }
 .contact-link {
   display: inline-block;
-  margin-top: 18px;
   font-size: clamp(1.3rem, 3vw, 2.2rem);
   letter-spacing: -0.03em;
   border-bottom: 1px solid currentColor;
