@@ -54,7 +54,7 @@ const copy = {
     heroCta: "Let's talk",
     aboutLabel: 'Who I am', aboutTitle: 'I build simple, reliable software that fits the problem.',
     about: ['I take platforms from a blank page to production: I choose the stack, set the architecture, build the first version and get a team productive on it. At WNS & Asociados I moved the team from standalone scripts to a cloud platform on Django and AWS, which more than 10 developers now work on.', 'I have worked on web applications, cloud infrastructure, data systems, process automation, augmented reality and 3D, and I build and run my own products, like Grama and explor.ar. Before moving into software full-time, I studied Electronic Engineering and taught Physics and Mathematics at a high school.', 'I value simplicity, practicality and elegance. I prefer the right tool for each problem over the fashionable one, and clear communication over jargon.', 'Outside of work, I am into science, technology, astronomy and space exploration.'],
-    builtLabel: 'Selected work', publishedLabel: 'Some little things I made', workedLabel: 'Places where I worked',
+    builtLabel: 'Selected work', publishedLabel: 'Side projects', moreProjectsLabel: 'More projects', workedLabel: 'Places where I worked',
     sourceLabel: 'GitHub', liveLabel: 'Live',
     experienceLabel: 'What I did', experienceTitle: 'Professional experience', moreDetails: 'More details',
     toolkitLabel: 'How I do what I do', toolkitTitle: 'Tools I work with', toolkitPickerLabel: 'Choose a toolkit category', toolkitLede: 'The tools I reach for today. My home ground is Python and Django on PostgreSQL and AWS, and I pick simple, reliable tools that make sense for the job at hand.',
@@ -90,7 +90,15 @@ const copy = {
       ['Vamo', 'A platform that aggregates ticketing sites for cultural events in Argentina, using web scraping, AI and geolocation to offer a comprehensive search experience.', 'VENTURE'],
       ['AgroType', 'Electronic Engineering final project, a low-cost phenotyping machine: an automated system for measuring plant parameters, remote operation and research data management.', 'THESIS / FINAL PROJECT']
     ],
-    publicProjects: [
+    // Featured side projects, shown first: [title, description, source, live].
+    sideProjects: [
+      ['Apsis', 'Where are deep-space missions now? 36 spacecraft in a 3D solar system built from NASA JPL Horizons data, with mission cards, pictures and AR on phones.', 'https://github.com/ewajs/apsis', 'https://ewajs.github.io/apsis/'],
+      ['Lux Studio', 'A library for building 3D lighting simulators on the web: lay out a room, place luminaires and preview the light from real IES photometry, with three.js and WebGPU.', 'https://github.com/ewajs/lighting-simulator', 'https://ewajs.github.io/lighting-simulator/'],
+      ['Gravitas', 'A spaceflight game for the web: a lunar landing challenge with physical touchdown, keyboard, gamepad or touch controls, and a bilingual manual.', 'https://github.com/ewajs/gravitas', 'https://ewajs.github.io/gravitas/'],
+      ['Truco scorekeeper', 'The classic matchstick tally for Argentine truco, on your phone: tap to score, and it tracks malas and buenas, who is mano and Pica Pica. Installable and works offline.', 'https://github.com/ewajs/truco', 'https://ewajs.github.io/truco/']
+    ],
+    // Smaller ones, folded under "More projects".
+    moreProjects: [
       ['Solar System Explorer', 'An interactive 3D project of the Solar System.', 'https://github.com/ewajs/SolarSystemExplorer', 'https://ewajs.github.io/SolarSystemExplorer/'],
       ['Game of Life', "A browser version of Conway's Game of Life.", 'https://github.com/ewajs/GameOfLife', 'https://ewajs.github.io/GameOfLife/'],
       ['ejercitAR', '3D and AR tutorials for working out.', 'https://github.com/ewajs/ejercitAR', 'https://ewajs.github.io/ejercitAR/?ex_id=1']
@@ -112,7 +120,7 @@ const copy = {
     heroCta: 'Hablemos',
     aboutLabel: 'Quién soy', aboutTitle: 'Construyo software simple y confiable, hecho a la medida del problema.',
     about: ['Llevo plataformas de la hoja en blanco a producción: elijo el stack, defino la arquitectura, construyo la primera versión y dejo a un equipo trabajando cómodo sobre ella. En WNS & Asociados llevé al equipo de scripts sueltos a una plataforma cloud con Django y AWS, sobre la que hoy trabajan más de 10 programadores.', 'Trabajé con aplicaciones web, infraestructura en la nube, sistemas de datos, automatización de procesos, realidad aumentada y 3D, y armo y mantengo mis propios productos, como Grama y explor.ar. Antes de dedicarme de lleno al software, estudié Ingeniería Electrónica y enseñé Física y Matemática en una escuela secundaria.', 'Valoro la simpleza, la practicidad y la elegancia. Prefiero la herramienta adecuada para cada problema antes que la que está de moda, y la comunicación clara antes que la jerga.', 'Fuera del trabajo, me interesan la ciencia, la tecnología, la astronomía y la exploración espacial.'],
-    builtLabel: 'Trabajos destacados', publishedLabel: 'Algunas cositas que hice', workedLabel: 'Lugares donde trabajé',
+    builtLabel: 'Trabajos destacados', publishedLabel: 'Proyectos personales', moreProjectsLabel: 'Más proyectos', workedLabel: 'Lugares donde trabajé',
     sourceLabel: 'GitHub', liveLabel: 'Sitio',
     experienceLabel: 'Qué hice', experienceTitle: 'Experiencia profesional', moreDetails: 'Más detalles',
     toolkitLabel: 'Cómo hago lo que hago', toolkitTitle: 'Herramientas con las que trabajo', toolkitPickerLabel: 'Elegí una categoría de herramientas', toolkitLede: 'Las herramientas que uso hoy. Mi terreno es Python y Django sobre PostgreSQL y AWS, y elijo herramientas simples, confiables y adecuadas a la tarea.',
@@ -148,7 +156,13 @@ const copy = {
       ['Vamo', 'Una plataforma de agregación de ticketeras de eventos culturales de Argentina, usando web scraping, IA y geolocalización para ofrecer una experiencia de búsqueda integral.', 'EMPRENDIMIENTO'],
       ['AgroType', 'Proyecto final de Ingeniería Electrónica, Fenotipadora de bajo costo: un sistema automatizado para medición de parámetros de plantas, operación remota y gestión de datos de investigación.', 'TESIS / PROYECTO FINAL']
     ],
-    publicProjects: [
+    sideProjects: [
+      ['Apsis', '¿Dónde están ahora las misiones al espacio profundo? 36 naves en un sistema solar 3D armado con datos de JPL Horizons de la NASA, con fichas, fotos y RA en el celular.', 'https://github.com/ewajs/apsis', 'https://ewajs.github.io/apsis/'],
+      ['Lux Studio', 'Una librería para armar simuladores de iluminación 3D en la web: diseñás un ambiente, ubicás luminarias y ves la luz a partir de fotometría IES real, con three.js y WebGPU.', 'https://github.com/ewajs/lighting-simulator', 'https://ewajs.github.io/lighting-simulator/'],
+      ['Gravitas', 'Un juego de vuelo espacial para la web: un desafío de alunizaje con contacto físico, controles por teclado, gamepad o pantalla táctil, y un manual bilingüe.', 'https://github.com/ewajs/gravitas', 'https://ewajs.github.io/gravitas/'],
+      ['Anotador de truco', 'Los fósforos de siempre, en el celular: tocás para sumar y lleva malas y buenas, quién es mano y el Pica Pica. Se instala como app y anda sin conexión.', 'https://github.com/ewajs/truco', 'https://ewajs.github.io/truco/']
+    ],
+    moreProjects: [
       ['Solar System Explorer', 'Un proyecto interactivo 3D del Sistema Solar.', 'https://github.com/ewajs/SolarSystemExplorer', 'https://ewajs.github.io/SolarSystemExplorer/'],
       ['Game of Life', 'Una versión web del Juego de la Vida de Conway.', 'https://github.com/ewajs/GameOfLife', 'https://ewajs.github.io/GameOfLife/'],
       ['ejercitAR', 'Tutoriales 3D y RA para hacer ejercicio.', 'https://github.com/ewajs/ejercitAR', 'https://ewajs.github.io/ejercitAR/?ex_id=1']
@@ -468,8 +482,11 @@ const toolkitGroups = [
           {t.projects.map(([title, description, tags]) => <article class="card"><div><h4>{projectUrls[title] ? <a href={projectUrls[title]} target="_blank" rel="noreferrer">{title}</a> : title}</h4><p>{description}</p></div><div class="tags">{tags}</div></article>)}
         </div></div>
         <div class="exp-group"><h3>{t.publishedLabel}</h3><div class="project-list">
-          {t.publicProjects.map(([title, description, sourceUrl, liveUrl]) => <article class="project-row"><div><h4><a href={liveUrl} target="_blank" rel="noreferrer">{title}</a></h4><p>{description}</p></div><div class="project-actions"><a class="project-action" href={liveUrl} target="_blank" rel="noreferrer">{t.liveLabel} ↗</a><a class="project-action" href={sourceUrl} target="_blank" rel="noreferrer">{t.sourceLabel} ↗</a></div></article>)}
-        </div></div>
+          {t.sideProjects.map(([title, description, sourceUrl, liveUrl]) => <article class="project-row"><div><h4><a href={liveUrl} target="_blank" rel="noreferrer">{title}</a></h4><p>{description}</p></div><div class="project-actions"><a class="project-action" href={liveUrl} target="_blank" rel="noreferrer">{t.liveLabel} ↗</a><a class="project-action" href={sourceUrl} target="_blank" rel="noreferrer">{t.sourceLabel} ↗</a></div></article>)}
+        </div>
+        <details class="more-projects"><summary>{t.moreProjectsLabel} ({t.moreProjects.length})<svg class="summary-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg></summary><div class="project-list">
+          {t.moreProjects.map(([title, description, sourceUrl, liveUrl]) => <article class="project-row"><div><h4><a href={liveUrl} target="_blank" rel="noreferrer">{title}</a></h4><p>{description}</p></div><div class="project-actions"><a class="project-action" href={liveUrl} target="_blank" rel="noreferrer">{t.liveLabel} ↗</a><a class="project-action" href={sourceUrl} target="_blank" rel="noreferrer">{t.sourceLabel} ↗</a></div></article>)}
+        </div></details></div>
       </div></div></section>
 
       <section class="section" id="skills"><div class="container section-grid"><div class="section-label">{t.toolkitLabel}</div><div><h2>{t.toolkitTitle}</h2><p class="lede">{t.toolkitLede}</p></div><div class="toolkit">
